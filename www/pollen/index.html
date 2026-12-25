@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pollen–Coquelicot–Goji Menopause Supplement: Evidence Synthesis</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #5f6b7a;
+      --paper: #ffffff;
+      --bg: #f6f7fb;
+      --line: #d9dee8;
+      --accent: #2f5d62;
+      --accent-light: #e8f1f1;
+      --warn: #8a5a00;
+      --warn-bg: #fff6df;
+      --ok: #2e6244;
+      --ok-bg: #eaf5ee;
+      --risk: #7a2e2e;
+      --risk-bg: #faeaea;
+      --shadow: 0 10px 28px rgba(31, 41, 55, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.62;
+    }
+    header {
+      background: linear-gradient(135deg, #17383d 0%, #2f5d62 55%, #416f73 100%);
+      color: white;
+      padding: 48px 24px 38px;
+    }
+    header .wrap, main, footer { max-width: 1080px; margin: 0 auto; }
+    h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.06; letter-spacing: -0.03em; }
+    .subtitle { font-size: 1.1rem; max-width: 880px; color: rgba(255,255,255,0.88); margin: 0; }
+    .meta { margin-top: 22px; color: rgba(255,255,255,0.78); font-size: 0.92rem; }
+    main { padding: 28px 18px 60px; }
+    section, .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin: 20px 0;
+    }
+    h2 { font-size: 1.55rem; margin: 0 0 16px; letter-spacing: -0.015em; }
+    h3 { font-size: 1.18rem; margin: 28px 0 10px; }
+    h4 { margin: 20px 0 8px; }
+    p { margin: 0 0 14px; }
+    a { color: #0c5f7a; text-decoration-thickness: 0.08em; text-underline-offset: 2px; }
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .toc a {
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfcff;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .toc a:hover { border-color: #9fb7bd; background: var(--accent-light); }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 18px 0 4px;
+    }
+    .pill {
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      padding: 16px;
+      background: #fbfcff;
+    }
+    .pill strong { display: block; margin-bottom: 6px; }
+    .pill.ok { border-color: #b9dcc8; background: var(--ok-bg); }
+    .pill.warn { border-color: #f0d799; background: var(--warn-bg); }
+    .pill.risk { border-color: #edc1c1; background: var(--risk-bg); }
+    .verdict {
+      border-left: 6px solid var(--accent);
+      background: var(--accent-light);
+      padding: 18px 20px;
+      border-radius: 14px;
+      margin: 18px 0;
+    }
+    .verdict p:last-child { margin-bottom: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 12px;
+      margin: 16px 0 8px;
+      font-size: 0.96rem;
+    }
+    th, td { border: 1px solid var(--line); padding: 12px 13px; vertical-align: top; }
+    th { background: #f1f4f8; text-align: left; font-weight: 700; }
+    tr:nth-child(even) td { background: #fcfdff; }
+    .small { font-size: 0.91rem; color: var(--muted); }
+    .note { color: var(--muted); font-size: 0.95rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 9px;
+      color: var(--muted);
+      margin-right: 6px;
+      background: #fbfcff;
+    }
+    .pathway {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+      align-items: stretch;
+    }
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fbfcff;
+      position: relative;
+      min-height: 110px;
+    }
+    .step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -18px;
+      top: 42%;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .step strong { display: block; margin-bottom: 6px; }
+    details {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #fbfcff;
+      margin: 12px 0;
+    }
+    summary { cursor: pointer; font-weight: 700; }
+    blockquote {
+      margin: 16px 0;
+      padding: 14px 18px;
+      border-left: 4px solid #9fb7bd;
+      background: #f7fafb;
+      color: #34404c;
+      border-radius: 10px;
+    }
+    .refs li { margin-bottom: 12px; }
+    sup a { text-decoration: none; font-weight: 700; }
+    .checklist li { margin-bottom: 8px; }
+    footer {
+      color: var(--muted);
+      padding: 0 18px 40px;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 760px) {
+      section, .card { padding: 20px; border-radius: 14px; }
+      .pathway { grid-template-columns: 1fr; }
+      .step:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -23px; }
+      table { font-size: 0.9rem; }
+      th, td { padding: 10px; }
+    }
+    @media print {
+      body { background: white; }
+      header { color: black; background: white; border-bottom: 2px solid var(--line); }
+      section, .card { box-shadow: none; break-inside: avoid; }
+      a { color: black; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Pollen–Coquelicot–Goji Menopause Supplement</h1>
+      <p class="subtitle">A progressive evidence synthesis: high-level conclusion first, then mechanism, cancer-risk logic, and practical interpretation.</p>
+      <p class="meta">Prepared May 24, 2026. Product discussed: capsules containing dry pollen extract, dry coquelicot extract, and concentrated goji juice powder.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="top">
+      <h2>Start here: the one-page answer</h2>
+      <div class="verdict">
+        <p><strong>Best overall interpretation:</strong> this product is not a classic hormonal therapy. The pollen is most likely intended to reduce menopausal hot flashes and night sweats through non-estrogenic pathways, probably involving central thermoregulation and neurotransmitter handling, rather than by supplying estrogen, progesterone, or a progestin.</p>
+        <p><strong>Breast-cancer concern:</strong> no good evidence shows that this formula causes breast cancer. The risk signal is not comparable to systemic estrogen-progestin therapy. However, exact long-term breast-cancer outcome data for this specific formula are not available, so the conclusion is “probably low concern,” not “proven zero risk.”</p>
+      </div>
+
+      <div class="summary-grid">
+        <div class="pill ok">
+          <strong>Does it act like hormones?</strong>
+          Probably not in the usual clinical meaning. It does not appear to be estrogen/progestin therapy, and the best-studied pollen extracts appear non-estrogenic.<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup>
+        </div>
+        <div class="pill warn">
+          <strong>What does the pollen probably do?</strong>
+          It is probably aimed at hot flashes/night sweats by stabilizing the brain’s temperature-control response. A specific purified pollen extract has shown serotonin-reuptake inhibition in a rat brain model.<sup><a href="#ref4">[4]</a></sup>
+        </div>
+        <div class="pill risk">
+          <strong>When should caution be higher?</strong>
+          Current or past hormone-receptor-positive breast cancer, tamoxifen/aromatase-inhibitor use, warfarin or anticoagulant use, strong pollen/bee-product allergy, or unexplained breast/endometrial symptoms.
+        </div>
+      </div>
+
+      <h3>What is known about the exact product?</h3>
+      <p>The product page for Aragan MENO•ACTIFS® BIO lists, per capsule, dry organic pollen extract 320 mg, dry organic coquelicot / <em>Papaver rhoeas</em> extract 56 mg, and organic concentrated goji / <em>Lycium barbarum</em> juice powder 20 mg. The same page describes the product as free of hormones and phytoestrogens and notes that it contains hive products.<sup><a href="#ref1">[1]</a></sup></p>
+
+      <nav class="toc" aria-label="Table of contents">
+        <a href="#depth1">Depth 1 — Ingredient-level read</a>
+        <a href="#depth2">Depth 2 — What “hormonal” would mean</a>
+        <a href="#depth3">Depth 3 — Pollen mechanism</a>
+        <a href="#depth4">Depth 4 — Breast-cancer reasoning</a>
+        <a href="#depth5">Depth 5 — Evidence quality and open questions</a>
+        <a href="#action">Practical decision framework</a>
+      </nav>
+    </section>
+
+    <section id="depth1">
+      <h2>Depth 1 — Ingredient-level read</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Ingredient</th>
+            <th>Dose on product page</th>
+            <th>Likely intended role</th>
+            <th>Main caution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Dry pollen extract</strong></td>
+            <td>320 mg per capsule</td>
+            <td>Main menopause-focused ingredient; likely aimed at hot flashes and night sweats.</td>
+            <td>Exact extract identity matters. “Dry organic pollen extract” is not automatically identical to the standardized purified pollen/pistil extracts studied in the literature.</td>
+          </tr>
+          <tr>
+            <td><strong>Dry coquelicot extract</strong><br><span class="small"><em>Papaver rhoeas</em>, corn poppy</span></td>
+            <td>56 mg per capsule</td>
+            <td>Likely calming/sleep-support direction rather than hormonal action.</td>
+            <td>Animal data support sedative effects at experimental doses; possible additive sedation with alcohol or sedating medicines.<sup><a href="#ref8">[8]</a></sup></td>
+          </tr>
+          <tr>
+            <td><strong>Concentrated goji juice powder</strong><br><span class="small"><em>Lycium barbarum</em></span></td>
+            <td>20 mg per capsule</td>
+            <td>General “well-being,” antioxidant/nutritional marketing role; not a menopause hormone.</td>
+            <td>Goji/Lycium has reported anticoagulant interaction concerns, especially with warfarin; MSK also notes possible drug-metabolism interactions.<sup><a href="#ref7">[7]</a></sup></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The pollen is the only ingredient that plausibly connects to the hot-flash mechanism. Coquelicot and goji do not explain a hormone-like breast-cancer concern on their own.</p>
+    </section>
+
+    <section id="depth2">
+      <h2>Depth 2 — What “acts like hormones” would mean</h2>
+      <p>The phrase <strong>“acts like hormones”</strong> can mean several different things. The distinction matters:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Meaning</th>
+            <th>Example</th>
+            <th>Would this product fit?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Contains human-like hormones</strong></td>
+            <td>Estradiol, progesterone, synthetic progestins</td>
+            <td><strong>No evidence of that.</strong> The product page says no hormones.<sup><a href="#ref1">[1]</a></sup></td>
+          </tr>
+          <tr>
+            <td><strong>Contains phytoestrogens</strong></td>
+            <td>Soy isoflavones, red clover isoflavones</td>
+            <td><strong>Product claims no phytoestrogens.</strong> A studied pollen extract, Femal, was also tested and found not to produce an estrogenic effect.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref3">[3]</a></sup></td>
+          </tr>
+          <tr>
+            <td><strong>Changes menopause symptoms by acting in the brain</strong></td>
+            <td>SSRIs/SNRIs reducing vasomotor symptoms without being estrogen</td>
+            <td><strong>Plausible.</strong> This is the most likely category for the pollen component.</td>
+          </tr>
+          <tr>
+            <td><strong>Has any endocrine biology at all</strong></td>
+            <td>Animal ovarian effects at high dietary exposure</td>
+            <td><strong>Cannot be ruled out in the abstract.</strong> Bee pollen has shown ovarian effects in rats at feed-mixture doses, but this does not prove clinically relevant hormone effects in menopausal humans taking this capsule.<sup><a href="#ref11">[11]</a></sup></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        The strongest accurate statement is not “pollen is biologically inert.” It is: <strong>the studied menopause pollen extracts do not appear to work as estrogenic hormone therapy.</strong>
+      </blockquote>
+    </section>
+
+    <section id="depth3">
+      <h2>Depth 3 — Probable mode of action of the pollen</h2>
+      <h3>3.1 The symptom target: hot flashes are a thermoregulation problem</h3>
+      <p>Menopausal hot flashes are best understood as vasomotor episodes arising from central temperature-control instability. In simplified terms, the thermoneutral zone narrows: small changes in core temperature can trigger heat-loss responses such as flushing and sweating. Reviews describe norepinephrine and serotonin pathways as relevant to this narrowed thermoregulatory response.<sup><a href="#ref5">[5]</a></sup></p>
+
+      <div class="pathway" aria-label="Mechanism pathway">
+        <div class="step"><strong>Menopause transition</strong>Falling/fluctuating ovarian hormones alter central thermoregulation.</div>
+        <div class="step"><strong>Narrower thermoneutral zone</strong>Smaller temperature shifts trigger a response.</div>
+        <div class="step"><strong>Brain/autonomic output</strong>Sympathetic and vascular responses increase.</div>
+        <div class="step"><strong>Hot flash/night sweat</strong>Flushing, sweating, palpitations, sleep disruption.</div>
+        <div class="step"><strong>Non-hormonal target</strong>Stabilize the central response rather than replace estrogen.</div>
+      </div>
+
+      <h3>3.2 The pollen hypothesis: neurotransmitter modulation, not estrogen replacement</h3>
+      <p>A mechanistic study of the purified cytoplasmic pollen extract PureCyTonin® tested serotonin reuptake in rat cortical synaptosomes. The authors reported dose-dependent inhibition of serotonin reuptake and proposed that this may contribute to effects on thermoregulation, sleep, and mood.<sup><a href="#ref4">[4]</a></sup></p>
+
+      <p>This is the cleanest proposed mode of action:</p>
+      <div class="verdict">
+        <p><strong>Pollen extract → serotonin handling / central neurotransmitter modulation → more stable hypothalamic thermoregulation → fewer hot flashes and night sweats.</strong></p>
+      </div>
+
+      <h3>3.3 Why this is not the same as saying “it raises estrogen”</h3>
+      <p>A PubMed-indexed study of the pollen extract Femal used high-performance liquid chromatography to look for phytoestrogens and used an immature-rat uterotrophic bioassay to test estrogenic activity. It found low, subeffective concentrations of some phytoestrogens, did not detect several others, and found no uterine growth at a high pollen-extract dose; the authors concluded that this preparation did not have an estrogenic effect.<sup><a href="#ref3">[3]</a></sup></p>
+
+      <p>Memorial Sloan Kettering similarly summarizes pollen extract as having an unclear exact mechanism but appearing not to have hormonal effects in the studied preparations.<sup><a href="#ref2">[2]</a></sup></p>
+
+      <details>
+        <summary>Important limitation: the exact extract in this product may not be the same as the studied extracts</summary>
+        <p>The product page says “dry organic pollen extract” and “contains hive products.” That suggests bee-associated pollen exposure, while MSK’s pollen-extract page discusses a standardized Swedish formula made from pollen and pistils of grasses in the Poaceae family and explicitly warns not to confuse pollen extract with other bee-derived products.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></p>
+        <p>Therefore, the serotonin/thermoregulation mechanism is a <strong>reasonable inference</strong>, not a proven fact for this exact capsule unless the manufacturer confirms that the pollen extract is the same standardized purified cytoplasmic pollen/pistil extract used in those studies.</p>
+      </details>
+    </section>
+
+    <section id="depth4">
+      <h2>Depth 4 — Breast-cancer reasoning</h2>
+      <h3>4.1 Why hormones matter for breast-cancer risk</h3>
+      <p>Systemic menopausal hormone therapy is a different category from this supplement. Estrogen-progestin therapy affects cancer risk depending on age, duration, and formulation; the American Cancer Society notes that estrogen-progestin therapy is linked with higher breast-cancer risk in postmenopausal women over age 60, with further risk increase when used for more than 10 years, while short-term use under certain conditions is not thought to increase risk.<sup><a href="#ref6">[6]</a></sup></p>
+
+      <p>That comparison is useful because it identifies the key concern: sustained estrogen/progestin signaling in breast tissue. The pollen evidence above does not point to that mechanism for the better-studied pollen extracts.</p>
+
+      <h3>4.2 What can and cannot be concluded</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Answer</th>
+            <th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Is this estrogen/progestin hormone therapy?</td>
+            <td>No evidence supports that. Product labeling says no hormones/phytoestrogens; studied pollen extract data are non-estrogenic.</td>
+            <td>Moderate to high</td>
+          </tr>
+          <tr>
+            <td>Is it known to cause breast cancer?</td>
+            <td>No. I found no evidence that this formula causes breast cancer.</td>
+            <td>Moderate</td>
+          </tr>
+          <tr>
+            <td>Is it proven safe for long-term use after ER+/PR+ breast cancer?</td>
+            <td>No. There are small/limited cancer-patient studies, but not enough for a strong long-term safety claim.</td>
+            <td>Low</td>
+          </tr>
+          <tr>
+            <td>Could the exact product differ from standardized non-estrogenic extracts?</td>
+            <td>Yes. “Dry pollen extract” is not a complete pharmacologic identity.</td>
+            <td>High</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4.3 Cancer-patient data are reassuring but weak</h3>
+      <p>A small case series of 12 hormone-receptor-positive breast-cancer patients used cytoplasmic pollen extract for 3 months and reported symptom improvement, no side effects, and good tolerance, but the authors stated that longer follow-up and future randomized studies are needed.<sup><a href="#ref9">[9]</a></sup></p>
+
+      <p>A separate study of breast-cancer patients on antihormonal treatment compared a pollen-honey mixture with honey. Symptom improvement occurred in both groups, and the difference between pollen-honey and honey was not significant; this makes the result harder to interpret as a pollen-specific effect.<sup><a href="#ref10">[10]</a></sup></p>
+
+      <blockquote>
+        Bottom line for breast-cancer context: <strong>probably not estrogenic, not known to cause breast cancer, but not proven safe enough to self-prescribe in hormone-receptor-positive breast-cancer survivors or in patients taking endocrine therapy.</strong>
+      </blockquote>
+    </section>
+
+    <section id="depth5">
+      <h2>Depth 5 — Evidence quality and open questions</h2>
+      <h3>Evidence ladder</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Evidence type</th>
+            <th>What it supports</th>
+            <th>What it does not prove</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Product labeling / manufacturer page</td>
+            <td>Composition and manufacturer claim: no hormones or phytoestrogens; contains hive products.<sup><a href="#ref1">[1]</a></sup></td>
+            <td>Independent proof of mechanism or long-term cancer safety.</td>
+          </tr>
+          <tr>
+            <td>Non-estrogenic pollen extract study</td>
+            <td>A specific pollen extract preparation, Femal, did not show estrogenic effect in the assays reported.<sup><a href="#ref3">[3]</a></sup></td>
+            <td>That every pollen supplement is identical or risk-free.</td>
+          </tr>
+          <tr>
+            <td>Mechanistic serotonin study</td>
+            <td>A specific purified cytoplasmic pollen extract may inhibit serotonin reuptake, supporting a non-hormonal thermoregulation hypothesis.<sup><a href="#ref4">[4]</a></sup></td>
+            <td>Clinical efficacy or safety of this exact product.</td>
+          </tr>
+          <tr>
+            <td>Cancer-center herb summaries</td>
+            <td>MSK’s summary: mechanism unclear, appears non-hormonal, possible use for hot flashes but more cancer-patient studies needed.<sup><a href="#ref2">[2]</a></sup></td>
+            <td>Definitive safety in all oncology situations.</td>
+          </tr>
+          <tr>
+            <td>Small breast-cancer studies</td>
+            <td>Some preliminary tolerance/symptom data.</td>
+            <td>Long-term recurrence risk, breast-cancer incidence, or safety with all endocrine therapies.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Open questions that would materially improve certainty</h3>
+      <ul class="checklist">
+        <li><strong>Extract identity:</strong> Is the pollen bee-collected pollen, purified cytoplasmic pollen extract, pollen/pistil extract, or another preparation?</li>
+        <li><strong>Standardization:</strong> Is the extract standardized to a marker compound or manufacturing method?</li>
+        <li><strong>Allergen processing:</strong> Are allergenic pollen proteins removed or degraded?</li>
+        <li><strong>Estrogenic testing:</strong> Has this exact extract been tested in estrogen-receptor or uterotrophic assays?</li>
+        <li><strong>Clinical data:</strong> Has this exact product been studied for hot flashes, breast tenderness, endometrial outcomes, mammographic density, or breast-cancer recurrence?</li>
+        <li><strong>Drug-interaction data:</strong> Any data with tamoxifen, aromatase inhibitors, anticoagulants, CYP-metabolized drugs, sedatives, or chemotherapy?</li>
+      </ul>
+    </section>
+
+    <section id="action">
+      <h2>Practical decision framework</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Situation</th>
+            <th>Risk interpretation</th>
+            <th>Practical stance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>No breast-cancer history, no anticoagulants, no pollen/bee allergy, no major interacting medications</td>
+            <td>Low concern for hormone-like breast-cancer risk</td>
+            <td>Reasonable to view as a non-hormonal menopause supplement, while recognizing evidence limits.</td>
+          </tr>
+          <tr>
+            <td>Strong family history, BRCA/pathogenic variant, high-risk breast clinic follow-up</td>
+            <td>Not clearly dangerous, but long-term data are thin</td>
+            <td>Discuss with the clinician managing risk surveillance.</td>
+          </tr>
+          <tr>
+            <td>Current/past ER+ or PR+ breast cancer, tamoxifen, aromatase inhibitor, ovarian suppression</td>
+            <td>Non-estrogenic evidence is reassuring but not enough for unsupervised use</td>
+            <td>Ask the oncology team or oncology pharmacist before using.</td>
+          </tr>
+          <tr>
+            <td>Warfarin, other anticoagulants, bleeding disorder, very narrow-therapeutic-index drugs</td>
+            <td>Goji/Lycium interaction concerns are relevant</td>
+            <td>Avoid unless medication prescriber confirms safety; monitor if advised.</td>
+          </tr>
+          <tr>
+            <td>Pollen allergy, bee-product allergy, lipid-transfer-protein food allergy, prior anaphylaxis</td>
+            <td>Allergy risk may dominate the hormone question</td>
+            <td>Avoid or only use with clinician guidance.</td>
+          </tr>
+          <tr>
+            <td>Alcohol, benzodiazepines, opioids, sedating antihistamines, sleep medicines</td>
+            <td>Coquelicot may add sedation in susceptible people</td>
+            <td>Be cautious about drowsiness and impaired driving/coordination.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Red flags unrelated to the supplement mechanism</h3>
+      <p>Do not attribute the following automatically to menopause or supplements: new breast lump, nipple discharge, unexplained vaginal bleeding after menopause, persistent breast pain with a focal finding, unexplained weight loss, or severe allergic symptoms. Those need ordinary medical evaluation regardless of supplement choice.</p>
+    </section>
+
+    <section id="final-interpretation">
+      <h2>Final integrated interpretation</h2>
+      <p><strong>This product is best classified as a non-hormonal menopause supplement, not as hormone replacement therapy.</strong> The pollen is probably included to target hot flashes/night sweats through central thermoregulation and neurotransmitter pathways. The strongest mechanistic clue is serotonin-reuptake inhibition reported for a purified cytoplasmic pollen extract in a rat brain model; the strongest anti-hormonal clue is that a studied pollen extract preparation did not show estrogenic activity in phytoestrogen analysis plus uterotrophic testing.<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup></p>
+      <p>The main uncertainty is product identity: the exact Aragan ingredient is labeled as dry organic pollen extract and the page says the supplement contains hive products, so it may not be identical to the standardized pollen/pistil extracts behind much of the published evidence.<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></p>
+      <p>For a person without breast-cancer history, without anticoagulants or major drug interactions, and without pollen/bee allergy, the breast-cancer concern appears low. For a person with hormone-receptor-positive breast-cancer history or active endocrine therapy, the right conclusion is narrower: the product is not clearly estrogenic, but the evidence is insufficient for confident unsupervised use.</p>
+    </section>
+
+    <section id="references">
+      <h2>References and source notes</h2>
+      <ol class="refs">
+        <li id="ref1"><strong>Aragan — MENO•ACTIFS® BIO product page.</strong> Composition lists dry organic pollen extract 320 mg, dry organic coquelicot extract 56 mg, concentrated organic goji juice powder 20 mg; page states “sans phytoestrogènes et sans hormones” and “contient des produits de la ruche.” <a href="https://aragan.fr/en/products/synactifs/menoactifs-bio/">https://aragan.fr/en/products/synactifs/menoactifs-bio/</a></li>
+        <li id="ref2"><strong>Memorial Sloan Kettering Cancer Center — Pollen Extract.</strong> Summarizes pollen extract as potentially helpful for menopausal symptoms, mechanism unclear, appearing not to have hormonal effects, and requiring more cancer-patient safety/effectiveness studies. <a href="https://www.mskcc.org/cancer-care/integrative-medicine/herbs/pollen-extract">https://www.mskcc.org/cancer-care/integrative-medicine/herbs/pollen-extract</a></li>
+        <li id="ref3"><strong>Hellström A-C, Muntzing J. “The pollen extract Femal—a nonestrogenic alternative to hormone therapy in women with menopausal symptoms.” <em>Menopause</em>. 2012.</strong> HPLC/uterotrophic assay study; concluded the pollen extract in Femal did not give the preparation an estrogenic effect. <a href="https://pubmed.ncbi.nlm.nih.gov/22334059/">https://pubmed.ncbi.nlm.nih.gov/22334059/</a></li>
+        <li id="ref4"><strong>Appel K, Veit J, Diaz P, Palacios S. “Purified and specific cytoplasmic pollen extract, PureCyTonin®, inhibits serotonin reuptake in the rat brain model.” <em>Gynecological and Reproductive Endocrinology &amp; Metabolism</em>. 2020.</strong> Mechanistic rat-brain model supporting serotonin-reuptake hypothesis. <a href="https://gremjournal.com/journal/01-2020/purified-and-specific-cytoplasmic-pollen-extract-purecytonin-inhibits-serotonin-reuptake-in-the-rat-brain-model/">https://gremjournal.com/journal/01-2020/purified-and-specific-cytoplasmic-pollen-extract-purecytonin-inhibits-serotonin-reuptake-in-the-rat-brain-model/</a></li>
+        <li id="ref5"><strong>Freedman RR. “Menopausal hot flashes: mechanisms, endocrinology, treatment.” <em>Journal of Steroid Biochemistry and Molecular Biology</em>. 2014 / PMC archive.</strong> Review describing hot flashes as thermoregulatory events involving a narrowed thermoneutral zone and norepinephrine/serotonin pathways. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4612529/">https://pmc.ncbi.nlm.nih.gov/articles/PMC4612529/</a></li>
+        <li id="ref6"><strong>American Cancer Society — Menopausal Hormone Therapy and Cancer Risk.</strong> Updated discussion of estrogen-progestin therapy and breast-cancer risk by age/duration/formulation. <a href="https://www.cancer.org/cancer/risk-prevention/medical-treatments/menopausal-hormone-replacement-therapy-and-cancer-risk.html">https://www.cancer.org/cancer/risk-prevention/medical-treatments/menopausal-hormone-replacement-therapy-and-cancer-risk.html</a></li>
+        <li id="ref7"><strong>Memorial Sloan Kettering Cancer Center — Lycium / Goji.</strong> Notes warfarin/elevated INR case reports and possible CYP metabolism interactions. <a href="https://www.mskcc.org/cancer-care/integrative-medicine/herbs/lycium">https://www.mskcc.org/cancer-care/integrative-medicine/herbs/lycium</a></li>
+        <li id="ref8"><strong>Soulimani R, et al. “Behavioral and pharmaco-toxicological study of Papaver rhoeas L. in mice.” <em>Journal of Ethnopharmacology</em>. 2001.</strong> Animal data showing reduced locomotor/exploratory behavior and sedative effect at experimental doses. <a href="https://pubmed.ncbi.nlm.nih.gov/11274828/">https://pubmed.ncbi.nlm.nih.gov/11274828/</a></li>
+        <li id="ref9"><strong>Iop A, et al. “Cytoplasmic pollen extract for treatment of menopausal symptoms in breast cancer patients: a case series report.” <em>European Journal of Gynaecological Oncology</em>. 2021.</strong> Twelve HR+ breast-cancer patients, 3 months, no side effects reported; authors call for longer follow-up and randomized studies. <a href="https://www.ejgo.net/articles/10.31083/j.ejgo.2021.01.2130">https://www.ejgo.net/articles/10.31083/j.ejgo.2021.01.2130</a></li>
+        <li id="ref10"><strong>Münstedt K, et al. “Bee pollen and honey for the alleviation of hot flushes and other menopausal symptoms in breast cancer patients.” <em>Molecular and Clinical Oncology</em>. 2015.</strong> Randomized crossover study in breast-cancer patients on antihormonal treatment; honey and pollen-honey both improved symptoms, with no significant difference between them. <a href="https://www.spandidos-publications.com/10.3892/mco.2015.559/abstract">https://www.spandidos-publications.com/10.3892/mco.2015.559/abstract</a></li>
+        <li id="ref11"><strong>Kolesarova A, et al. “Consumption of bee pollen affects rat ovarian functions.” <em>Journal of Animal Physiology and Animal Nutrition</em>. 2013.</strong> Rat feed-mixture study showing changes in ovarian fragment IGF-I and steroid hormone secretion; relevant mainly as a caution against overclaiming that bee pollen has zero endocrine biology. <a href="https://pubmed.ncbi.nlm.nih.gov/23137268/">https://pubmed.ncbi.nlm.nih.gov/23137268/</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>This file summarizes the product and evidence discussed. It distinguishes product-label claims, mechanistic evidence from specific pollen extracts, and clinical/cancer-safety evidence, because those are not interchangeable.</p>
+  </footer>
+</body>
+</html>

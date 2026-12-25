@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The American AI Stack, Not the American AI Bunker</title>
+  <meta name="description" content="A long-form analysis of Jensen Huang's Dwarkesh Podcast debate on AI chips, China, cyber risk, and the five-layer AI stack.">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f2e8;
+      --paper: #fffdf8;
+      --ink: #181713;
+      --muted: #5f594f;
+      --soft: #82786a;
+      --line: rgba(24, 23, 19, 0.18);
+      --line-strong: rgba(24, 23, 19, 0.32);
+      --warm: #93682e;
+      --warm-soft: #efe0ca;
+      --teal: #1f6f78;
+      --red: #8d3f3b;
+      --blue: #334f7a;
+      --gold: #c89535;
+      --wash: rgba(255, 253, 248, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      line-height: 1.66;
+      background:
+        linear-gradient(135deg, #fffdf8 0%, #f7f2e8 44%, #e7dfd0 100%);
+    }
+
+    main {
+      width: min(900px, calc(100% - 42px));
+      margin: 0 auto;
+      padding: 72px 0 64px;
+    }
+
+    header {
+      padding: 0 0 34px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .mark {
+      color: var(--warm);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 18px 0 18px;
+      font-size: 4.35rem;
+      font-weight: 700;
+      line-height: 0.99;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 800px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.22rem;
+    }
+
+    .meta {
+      margin-top: 22px;
+      color: var(--soft);
+      font-size: 0.96rem;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration-color: rgba(147, 104, 46, 0.58);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--warm);
+    }
+
+    .hero-art {
+      width: min(1120px, calc(100vw - 42px));
+      margin: 30px 50% 0;
+      transform: translateX(-50%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+    }
+
+    .hero-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1200 / 525;
+      object-fit: cover;
+    }
+
+    article {
+      padding-top: 38px;
+    }
+
+    section {
+      padding: 0 0 18px;
+    }
+
+    h2 {
+      max-width: 760px;
+      margin: 34px 0 16px;
+      color: var(--ink);
+      font-size: 1.5rem;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      max-width: 760px;
+      margin: 29px 0 10px;
+      color: var(--ink);
+      font-size: 1.13rem;
+      line-height: 1.26;
+      letter-spacing: 0;
+    }
+
+    p {
+      max-width: 760px;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 1.075rem;
+    }
+
+    .opening p:first-child::first-letter {
+      float: left;
+      padding: 7px 8px 0 0;
+      color: var(--warm);
+      font-size: 4.3rem;
+      line-height: 0.82;
+    }
+
+    .scene {
+      max-width: 780px;
+      margin: 22px 0;
+      padding: 18px 20px;
+      border-left: 4px solid var(--warm);
+      background: var(--wash);
+      color: var(--muted);
+    }
+
+    .scene strong {
+      color: var(--ink);
+    }
+
+    .cake {
+      max-width: 900px;
+      margin: 28px 0 30px;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 16px 0;
+    }
+
+    .cake-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: baseline;
+      margin-bottom: 13px;
+      color: var(--ink);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .cake-title span {
+      color: var(--soft);
+      font-weight: 400;
+    }
+
+    .cake-stack {
+      display: grid;
+      gap: 8px;
+    }
+
+    .cake-layer {
+      display: grid;
+      grid-template-columns: 180px 1fr 1.2fr;
+      gap: 14px;
+      align-items: start;
+      padding: 13px 14px;
+      background: var(--wash);
+      border-left: 7px solid var(--warm);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cake-layer:nth-child(1) { border-left-color: var(--blue); }
+    .cake-layer:nth-child(2) { border-left-color: var(--teal); }
+    .cake-layer:nth-child(3) { border-left-color: var(--gold); }
+    .cake-layer:nth-child(4) { border-left-color: var(--red); }
+    .cake-layer:nth-child(5) { border-left-color: var(--warm); }
+
+    .cake-layer strong {
+      color: var(--ink);
+      font-size: 1.02rem;
+    }
+
+    .cake-layer p {
+      margin: 0;
+      font-size: 0.97rem;
+    }
+
+    .sources {
+      margin-top: 44px;
+      padding-top: 30px;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .sources h2 {
+      margin-top: 0;
+      font-size: 1.18rem;
+    }
+
+    .sources ul {
+      max-width: 820px;
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .sources li {
+      margin: 9px 0;
+      padding-left: 4px;
+    }
+
+    footer {
+      padding-top: 28px;
+      color: var(--soft);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 780px) {
+      main {
+        width: min(100% - 28px, 900px);
+        padding-top: 46px;
+      }
+
+      h1 {
+        font-size: 2.72rem;
+      }
+
+      .lead {
+        font-size: 1.08rem;
+      }
+
+      .hero-art {
+        width: min(100vw - 28px, 1120px);
+        margin-top: 24px;
+      }
+
+      .cake-title {
+        display: block;
+      }
+
+      .cake-layer {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      main {
+        width: auto;
+        max-width: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mark">Klokast AI</div>
+      <h1>The American AI stack, not the American AI bunker</h1>
+      <p class="lead">Jensen Huang's argument with Dwarkesh Patel was not a vibes debate about optimism and doom. It was a concrete dispute about whether the United States wins AI by restricting the spread of compute, or by making the American stack the place where the world builds.</p>
+      <p class="meta">Published May 27, 2026. <a href="https://youtu.be/Hrbq66XqtCo">Podcast Video</a>. <a href="https://www.dwarkesh.com/p/jensen-huang">Full transcript</a>. The China export-control section begins at 00:57:36.</p>
+
+      <figure class="hero-art">
+        <img src="assets/banner.png?v=4" alt="Editorial illustration of two silhouettes debating across a table, with risk symbols on one side and compute, energy, network, and trade symbols on the other." width="1200" height="525">
+      </figure>
+    </header>
+
+    <article>
+      <section class="opening">
+        <p>There is a particular temperature at which a long technical interview stops being polite theater and becomes useful. The voices remain controlled. The sentences are still shaped for public consumption. But the question has reached something neither participant can easily glide past. In the April 15, 2026 Dwarkesh Podcast interview with Jensen Huang, that point came when the discussion moved from hyperscalers, TPU competition, supply chains, and chip cadence to China, export controls, and the cyber uses of AI.</p>
+        <p>Up to that point the conversation had the texture of a serious founder interview. Huang explained NVIDIA as he tends to explain it: not as a chip company in the narrow sense, but as a computing-platform company whose products include silicon, networking, libraries, systems, developer habits, and the industrial rhythm needed to keep all of that moving. Dwarkesh Patel did what makes his podcast valuable. He did not merely invite a famous executive to recite the shareholder letter. He tried to locate the weak point in the story and press on it.</p>
+        <p>The weak point, if there was one, was China. Dwarkesh's question was simple enough to sound almost naive and serious enough that Huang could not dismiss it. If advanced AI models can help find software vulnerabilities, automate cyber operations, and accelerate military or surveillance capability, why should the United States allow the most important AI hardware company in the world to sell powerful chips into China? Why is this normal commerce rather than strategic leakage?</p>
+        <p>The resulting exchange has been described as heated, and that description is not wrong. But the heat was not the main event. The important thing was the collision of two policy instincts. One instinct says that advanced AI is becoming dangerous enough that access should be restricted, especially when a rival state is involved. The other says that the United States wins not by hiding the stack, but by making the American stack the default operating environment for the world's intelligence economy.</p>
+        <p>The truth is not halfway between these positions. Dwarkesh is right that marginal compute can matter for dangerous capabilities. Huang is right that national advantage is not measured only by the next marginal cluster. The winning strategy has to preserve the narrow military and frontier chokepoints while expanding, not contracting, the American AI ecosystem.</p>
+      </section>
+
+      <section>
+        <h2>The restriction argument begins with a real danger</h2>
+        <p>Dwarkesh was not merely waving metaphors in the air. The nuclear and weapons analogies were blunt, but they were attached to a concrete claim: more compute can produce stronger models, stronger models can assist cyber offense, and cyber offense against American companies or infrastructure is not an abstract harm. The strongest exhibit was Anthropic's Mythos Preview, a system presented as capable of finding and exploiting serious vulnerabilities, including subtle bugs in major software. If such systems become cheap and available, the question is not frivolous. Why help a strategic rival get there faster?</p>
+        <p>Dario Amodei's broader export-control argument has the same structure. Advanced AI is dual use, but some dual-use technologies cross into national-security significance. If a hostile state can use compute to speed its military, surveillance, cyber, or autonomous-weapons programs, export controls can buy time. The American government already acts on this premise. BIS rules treat advanced computing semiconductors as relevant to military modernization, electronic warfare, signals intelligence, and AI-enabled national-security risk.</p>
+        <p>That is the steelman, and it deserves respect. AI systems can lower the cost of vulnerability discovery. Marginal compute can matter when a lab is near a capability threshold or trying to run many inference instances. China is not merely another customer; it is a strategic competitor with a state-directed military and surveillance apparatus. Export controls can be useful when applied to genuinely scarce chokepoints: top-end chips, semiconductor equipment, sensitive cloud access, restricted entities, diversion networks, and military end use. A country that ignores these points is unserious.</p>
+        <p>But the restriction argument often takes a second step without earning it. Because AI can be weapon-like, it says or implies, the rational response is to centralize access inside a small circle of trusted labs, governments, and selected partners. That does not follow. It is a policy preference dressed as inevitability. Fire is dual use. Electricity is dual use. Iron is dual use. Food is dual use. Trucks, drones, phones, compilers, satellites, cloud accounts, chemistry textbooks, and encrypted messaging are all dual use. Dual use is the beginning of policy analysis, not the end of it.</p>
+        <p>The weapons metaphor also has commercial gravity. Anthropic is a closed-model company. Slower diffusion, higher compliance burdens, and more gated access are costly for open competitors and convenient for incumbents that can afford committees, partnerships, lawyers, and lobbying. That does not prove Anthropic is wrong about risk. It does mean the reader should notice the incentive. Fear can be sincere and still be marketing. It can be morally serious and still raise rivals' costs.</p>
+        <p>Project Glasswing, Anthropic's partner program for Mythos-class cyber capability, captures the ambiguity. It recognizes a real need: put AI security tools in defenders' hands without simply dumping exploit machinery into the public square. But it also routes access through selected institutions and keeps the most capable system out of general circulation. That may be responsible during a preview phase. It is not obviously the right long-run architecture for defending the software world.</p>
+      </section>
+
+      <section>
+        <h2>Jensen's reply was not denial, it was substitution</h2>
+        <p>Huang's best answer was not that nothing dangerous can happen. It was that the mental model was wrong. China does not stop doing AI because it cannot buy a particular NVIDIA part. It optimizes around the constraint. It uses domestic chips where it must, buys older chips where it can, improves the software stack, accepts inefficiencies, builds substitute capacity, and organizes its researchers around the hardware it can reliably obtain.</p>
+        <p>This distinction dissolves what can sound like a contradiction in Huang's answer. Critics heard him saying two incompatible things: China already has enough compute, and NVIDIA is strategically important. But both claims can be true. China can have enough compute to make dangerous progress and still prefer NVIDIA because the American stack is more efficient, more mature, and easier to build on. A truck can get you across the country, and an airplane can still matter.</p>
+        <p>Huang's deeper claim is economic. The United States should want the world, including contested markets when they do not feed the dangerous margin, to build on American technology. CUDA, NVIDIA networking, American cloud tooling, open-source frameworks, U.S.-aligned model ecosystems, developer documentation, performance benchmarks, and the habit of building for the American stack are not sentimental assets. They are strategic assets. They create dependence, feedback, standards, jobs, margin, tax base, visibility, and leverage.</p>
+        <p>Cutting off a market does not merely deny a rival a chip. It creates a procurement mandate for the rival's substitute. It tells Chinese model builders that every optimization hour should go into Huawei and other domestic platforms. It tells cloud operators in the rest of the world that the American stack may become politically unavailable. It tells open-source model communities that neutrality might require running well on non-American hardware first. In a software ecosystem, that is a grave gift to the competitor.</p>
+        <p>This is where the emotional color of the exchange matters, but only as a clue to the underlying fear. Dwarkesh was speaking from the fear that a dangerous capability could arrive before institutions adapt. Huang was speaking from the fear that America could talk itself into losing by treating every customer as a contamination event. The first fear is about catastrophe. The second is about civilizational drift. Both fears are human. Only one can be the whole policy.</p>
+      </section>
+
+      <section>
+        <h2>The five-layer cake is the factual center</h2>
+        <p>The most important factual contribution in the interview is Huang's insistence that AI is not a model floating above the economy. It is a stack. NVIDIA's own formulation is a five-layer cake: energy, chips, infrastructure, models, applications. That formulation matters because the restriction argument often narrows the field of view to one layer, usually the model layer, and then asks the other layers to absorb the losses created by that layer's preferred theory of safety.</p>
+        <p>Huang also gives the top layer more weight than a diagram might suggest. Applications are not a decorative frosting layer. They are where the social return happens. Chips and models matter because they feed the layer where factories, hospitals, labs, software teams, farms, schools, cities, insurers, defense contractors, and small businesses actually do things with intelligence. If the application layer does not spread, the stack remains an impressive machine for benchmarks. If it does spread, it becomes an industrial revolution.</p>
+
+        <figure class="cake" aria-label="The five layers of AI">
+          <figcaption class="cake-title">The five-layer AI cake <span>Policy has to reason across the whole stack, not only the model lab.</span></figcaption>
+          <div class="cake-stack">
+            <div class="cake-layer">
+              <strong>5. Applications</strong>
+              <p>Where value appears: coding, drug discovery, robotics, cars, logistics, education, cyber defense, industrial software.</p>
+              <p><strong>Policy test:</strong> Is America increasing productive use, or making citizens and firms afraid to adopt the tools?</p>
+            </div>
+            <div class="cake-layer">
+              <strong>4. Models</strong>
+              <p>Frontier models, open models, domain models, safety systems, evaluation, post-training, tool use, agents.</p>
+              <p><strong>Policy test:</strong> Are controls targeted at dangerous capability thresholds, or are they protecting closed incumbents?</p>
+            </div>
+            <div class="cake-layer">
+              <strong>3. Infrastructure</strong>
+              <p>AI factories: land, construction, cooling, networking, power delivery, cluster operations, datacenter reliability.</p>
+              <p><strong>Policy test:</strong> Can America build fast enough, including permits, grid connections, trades, and physical capacity?</p>
+            </div>
+            <div class="cake-layer">
+              <strong>2. Chips</strong>
+              <p>GPUs, accelerators, HBM, packaging, interconnects, systems, software kernels, compilers, and performance per watt.</p>
+              <p><strong>Policy test:</strong> Are export rules preserving true chokepoints while keeping global builders on U.S. platforms when they do not feed the dangerous margin?</p>
+            </div>
+            <div class="cake-layer">
+              <strong>1. Energy</strong>
+              <p>The base layer: electrons, generation, transmission, heat, siting, industrial power policy, and reliability.</p>
+              <p><strong>Policy test:</strong> Is the United States treating energy as an AI input, or as an unrelated permitting problem?</p>
+            </div>
+          </div>
+        </figure>
+
+        <p>Once you see the cake, the debate changes shape. A chip ban that benefits one model lab but damages American chips, infrastructure, standards, developer ecosystems, and downstream applications may be a bad national-security trade. A cyber policy that discovers vulnerabilities but leaves maintainers unfunded and overwhelmed has not solved security. An AI safety posture that scares students away from software engineering, infrastructure, and adoption may reduce the very human capital needed to defend and use the technology.</p>
+        <p>It also changes the question of scale. The bottleneck is not simply whether a model exists or whether a box of GPUs can be purchased. Huang keeps returning to the industrial blockers: energy, land, construction, cooling, electricians, plumbers, packaging capacity, HBM, EUV, networking, silicon photonics, and the coordination of upstream and downstream suppliers. Some chip and packaging shortages can be worked through on the order of product cycles. Energy, sites, grid connections, and physical buildout are slower. That matters because the scary version of Mythos is not one impressive run in one lab. It is Mythos-like capability run broadly, repeatedly, and operationally across large parts of the software world. At that point the constraint is inference capacity, energy, routing, disclosure, triage, maintainer time, patch development, deployment, and verification.</p>
+        <p>The stack is also the answer to the China-and-Africa point Huang kept returning to. If China cannot buy from NVIDIA, Chinese firms will not merely build worse models and go home. They will optimize their own models for their own hardware and sell the resulting stack abroad. India, Southeast Asia, the Middle East, Africa, and Latin America will not wait for American moral philosophy to settle. They will buy the systems that are available, affordable, documented, and politically dependable. If that system is Chinese, the United States has not made the world safer. It has moved the platform layer elsewhere.</p>
+        <p>Huang's line that America needs to be the AI stack is therefore not a slogan. It is an industrial theory. Applications create demand for models. Models create demand for infrastructure. Infrastructure creates demand for chips. Chips create demand for energy. Open models can accelerate demand across the stack. Developer ecosystems make the whole thing sticky. If American policy constricts the stack at the wrong place, it does not necessarily make the world safer. It may simply move the growth loop to a rival.</p>
+      </section>
+
+      <section>
+        <h2>The cyber question exposes the bottleneck</h2>
+        <p>Mythos is the hardest version of the restriction argument because software vulnerabilities are real and exploitable. But the Mythos story also reveals the weakness of centralized safety theater. Anthropic reports that its process has found far more potential vulnerabilities than have been fully patched. That is not a small detail. It means the bottleneck is not only model capability. The bottleneck is verification, routing, maintainer attention, incentives, patch development, regression testing, deployment, and liability.</p>
+        <p>This is where market economics is not an ideology but an operating system for reality. Code owners know their code. Maintainers know which changes are safe. Cloud providers know which customers are exposed. Insurers, bug bounty platforms, security vendors, and procurement teams can attach prices to verified fixes. CISA's vulnerability disclosure platform is a public-sector example of the same principle: receive, triage, route, track, communicate. The work is distributed because the knowledge is distributed.</p>
+        <p>A closed lab holding a giant vulnerability-detection oracle behind a curtain is not obviously safer at scale. It may avoid flooding maintainers with noise in the short run, which is valuable. But in the long run, the better system is to turn AI-discovered vulnerabilities into a market and disclosure network: pay for validated findings, route them to the owners, provide reproducible proof, prioritize by exploitability and blast radius, fund maintainers, measure patch latency, and make defensive agents cheap enough that small projects are not exposed while large companies get concierge access.</p>
+        <p>That is also the relevance of the NVIDIA/Nemotron context, even though Huang did not make the full cyber case in the podcast's China section. In his Stanford CS153 discussion and NVIDIA's public Nemotron material, the contrasting premise is visible: open models, lower-cost agentic systems, and broad access are part of safety, transparency, and democratization. The Mythos premise tends toward an arms race: one defender needs the stronger model to survive the attacker with the weaker model, until the next model appears and the equilibrium resets. That is not sustainable security. It is a subscription model for anxiety.</p>
+        <p>Nemotron is not simply Anthropic Mythos with a different logo. It is part of a different bet about the direction of security. The answer to AI-assisted cyber offense is not to make defensive capability rare. It is to make defensive capability cheap, inspectable, and widely deployable by companies, maintainers, hospitals, schools, utilities, cities, and small software teams that will never be invited into a closed-lab partner program. Do not make cyber capability a scarce priesthood. Spread defensive capability widely, with guardrails, so the cost of finding and fixing bugs collapses for defenders too.</p>
+        <p>The objection is obvious: attackers also benefit. True. But attackers already get tools, especially state attackers. If defenders wait for a central committee to allocate capability, they lose on latency. The market answer is not reckless publication of weaponized exploit chains. It is broad defensive tooling, responsible disclosure, legal safe harbors for good-faith research, bounties, rate limits, audit trails, and embargoes where needed. The aim is not chaos. The aim is faster repair than attack.</p>
+      </section>
+
+      <section>
+        <h2>Where the arguments break</h2>
+        <p>A useful judgment has to separate facts, inferences, and conclusions. The podcast was heated because both sides kept sliding between them. The restriction side is right that AI models can materially improve cyber offense and vulnerability discovery. It is right that marginal compute can matter near a capability threshold. It is right that the United States should not help a rival's military or surveillance apparatus. But it is wrong when it treats AI chips as if they were nuclear material. The analogy erases general-purpose use, substitutability, commercial ecosystem effects, and defensive diffusion.</p>
+        <p>The restriction side is also wrong when it treats closed-lab control as the natural form of safety. It may be the right form for a preview, a red-team process, or a narrow classified deployment. It is not the right default for the whole software economy. At scale, it becomes cybersecurity by obscurity, and defense by obscurity fails in exactly the places where one most needs defense to work. Mythos is impressive partly because Anthropic can aim it across many applications. But a state actor does not need the same breadth to do damage. China, Russia, or any serious intelligence service can run less advanced systems with high effect by focusing them on narrower, better-defined targets. If defenders wait for a closed gatekeeper to decide when capability may be distributed, attackers will not politely wait with them.</p>
+        <p>Jensen's side is strongest where it thinks like an industrialist. It asks what China will do next, where developers will build, what markets will standardize on, and which layer of the stack policy is actually strengthening. It correctly treats AI as infrastructure, not just a chatbot arms race. It correctly sees ecosystems as strategic terrain. It correctly worries that fear itself can damage American adoption and workforce formation.</p>
+        <p>But Jensen's answer is not sufficient by itself. "We need to win the stack" is true, but it does not specify thresholds, entity controls, cloud monitoring, vulnerability disclosure policy, or military end-use rules. He has an obvious commercial conflict, even when his national argument is partly right. He should quantify more clearly the difference between China having enough compute to make dangerous progress and NVIDIA still being important enough to restrict in some cases. He should concede more plainly that some marginal compute sales are not worth it.</p>
+        <p>Still, if the question is which model explains more of the real economy, Jensen's model does. It explains why bans create substitutes. It explains why developers matter. It explains why open models can shift demand. It explains why energy policy is AI policy. It explains why America can lose by narrowing its idea of national security to who has the next model first. The restriction model explains a real danger, but it does not explain the whole system. When a theory protects one layer while damaging four others, it is not yet a national strategy.</p>
+      </section>
+
+      <section>
+        <h2>The strategy that wins</h2>
+        <p>The right policy is not "sell everything." It is also not "hide the future inside a few closed labs." The right policy is stack supremacy with targeted denial.</p>
+        <p>Stack supremacy means the United States should make the American AI ecosystem the default place where the world builds. That means more energy, faster interconnection, faster datacenter construction, more electricians and operators, more domestic and allied chip capacity, better exportable chips, stronger CUDA and open software ecosystems, wider model access, better benchmarks, more venture capital, more frontier research, and rapid adoption by American companies. It also means keeping global developers on U.S.-aligned tools whenever possible.</p>
+        <p>Targeted denial means the United States should still restrict the things genuinely tied to hostile military or surveillance advantage: leading-edge chips above carefully chosen thresholds, advanced semiconductor manufacturing equipment, restricted entities, covert diversion networks, sensitive cloud-scale access, and specific end uses. The BIS January 2026 move toward case-by-case H200 licensing under security conditions is closer to this logic than a total ban, though any such system depends on enforcement quality.</p>
+        <p>For cyber, the winning strategy is not to let a few model labs become central planners of vulnerability knowledge. It is to industrialize defense. Build AI vulnerability markets. Subsidize open-source maintainers. Require large software vendors to publish disclosure intake and patch metrics. Expand CISA-style routing. Create safe harbors and proof standards. Pay for fixes, not just discoveries. Make defensive agents cheap and available. Keep exploit details controlled when necessary, but do not keep defensive capability scarce by default.</p>
+        <p>The economics matters because it is the same logic as Huang's export-control argument. A central rule can notice one danger and still miss the substitution, incentives, and local knowledge it sets in motion. Software security has the same structure. A vulnerability is not fixed when a model discovers it. It is fixed when the owner can reproduce it, price its urgency, patch it without breaking the product, ship the update, and measure whether exposed users actually moved. Millions of repositories, maintainers, dependencies, business contexts, and operational constraints cannot be governed well by one committee behind a curtain. The useful economic lesson is not a slogan about markets. It is that feedback, ownership, and prices carry information that a central desk cannot hold in its head.</p>
+
+        <p>That is why Huang is closer to the truth on national strategy. America wins by leading the full AI stack and making its ecosystem too useful, too cheap, too open, and too advanced for the world to leave. Dwarkesh and Dario are closer to the truth on the narrow cyber-warning: marginal capability can matter, and some controls are justified. But the restriction camp becomes wrong when it converts that warning into a general theory of centralized scarcity.</p>
+        <p>The United States should not be naive. It should not arm hostile militaries, help surveillance states, or pretend frontier cyber capability is harmless. But it should also not mistake fear for strategy. The industrial revolution around AI will not wait for moral certainty. Countries will build. Developers will choose stacks. Open models will spread. Energy will become intelligence. The question is whether that buildout happens on American terms, with American companies and American norms at the center, or whether America teaches the rest of the world to route around it.</p>
+        <p>The practical answer is not to ask what is lawful today, because today's export rules are themselves the object of the argument. The line should be drawn where sales materially strengthen hostile military, surveillance, or frontier cyber programs, or where they enable diversion into those programs. It should not be drawn so broadly that America turns a commercial market into a guaranteed customer base for Huawei. Deny the military end user, the surveillance entity, the diversion network, the advanced semiconductor manufacturing chokepoint, and the frontier cluster whose purpose is strategic competition with the United States. But keep commercial builders, foreign developers, allied clouds, universities, startups, and the rest of the world building on American tools whenever that can be done without feeding the dangerous margin.</p>
+        <p>That is the stronger answer to Dwarkesh's question and to Dario's warning. The United States should not sell blindly into a rival's weapons program. It should also not confuse national security with national retreat. The goal is not purity. It is dominance with judgment: keep the highest-risk edges controlled, make the American stack the best and most available stack, flood the world with defensive AI, and force competitors to fight uphill against an ecosystem they cannot easily replace. A bunker can preserve a treasure for a while. A stack <strong>will</strong> organize a civilization.</p>
+      </section>
+
+      <section class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>The April 15, 2026 Dwarkesh Podcast interview with Jensen Huang, cofounder and CEO of NVIDIA: <a href="https://youtu.be/Hrbq66XqtCo">Podcast video</a> and <a href="https://www.dwarkesh.com/p/jensen-huang">full transcript</a>.</li>
+          <li><a href="https://blogs.nvidia.com/blog/ai-5-layer-cake/">NVIDIA's five-layer AI stack</a>: energy, chips, infrastructure, models, applications.</li>
+          <li><a href="https://www.youtube.com/watch?v=tsQB0n0YV3k">Jensen Huang at Stanford CS153</a>, May 14th, 2026, on open models, compute, energy, and national competitiveness.</li>
+          <li><a href="https://developer.nvidia.com/nemotron">NVIDIA Nemotron AI Models</a>, cybersecurity specialized open-weight LLM by NVIDIA.</li>
+          <li><a href="https://red.anthropic.com/2026/mythos-preview/">Anthropic's Mythos Preview</a> and <a href="https://www.anthropic.com/glasswing">Project Glasswing</a>, the cyber capability and deployment model used in the debate.</li>
+          <li><a href="https://www.darioamodei.com/essay/the-adolescence-of-technology">Dario Amodei's essay</a> and the broader export-control argument from Anthropic's side.</li>
+          <li><a href="https://www.bis.gov/press-release/commerce-strengthens-restrictions-advanced-computing-semiconductors-enhance-foundry-due-diligence-prevent">BIS January 2025 semiconductor restrictions</a> and <a href="https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china">BIS January 2026 licensing revision</a>.</li>
+          <li><a href="https://www.cisa.gov/resources-tools/services/vulnerability-disclosure-policy-vdp-platform">CISA's vulnerability disclosure platform</a>, used here as a real-world model for routing security findings to owners.</li>
+          <li>Public reception and commentary: <a href="https://www.tomshardware.com/tech-industry/nvidia-ceo-jensen-huang-nearly-lost-his-composure-when-pressed-on-selling-chips-to-china-youre-not-talking-to-someone-who-woke-up-a-loser">Tom's Hardware</a>, <a href="https://www.tbpndigest.com/story/2026-04-16/is-nvidia-a-car-hosts-dissect-jensen-huangs-combative-dwarkesh-patel-interview-on-cuda-moat-and-export-controls">TBPN Digest</a>, and <a href="https://www.agenticbrew.ai/news/20515bef-e982-4b01-bdf7-748ca9209cdb/jensen-huang-s-dwarkesh-interview-on-china-chip-sales">Agentic Brew</a>.</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer>
+      Klokast AI, May 2026.
+    </footer>
+  </main>
+</body>
+</html>

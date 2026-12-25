@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Co-design and Extreme Co-design at NVIDIA</title>
+  <style>
+    :root {
+      --bg: #f7f8f3;
+      --paper: #ffffff;
+      --ink: #1f241f;
+      --muted: #5f695f;
+      --line: #dfe5d8;
+      --accent: #76b900;
+      --accent-dark: #3f6900;
+      --accent-soft: #ecf7df;
+      --warning: #fff8df;
+      --code: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f7f8f3 0%, #eef3e8 100%);
+      line-height: 1.58;
+    }
+    a { color: var(--accent-dark); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+    .page { max-width: 1160px; margin: 0 auto; padding: 28px 20px 72px; }
+    header.hero {
+      background: radial-gradient(circle at top right, rgba(118,185,0,.18), transparent 34%), var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 42px;
+      box-shadow: 0 20px 55px rgba(20, 30, 10, 0.08);
+    }
+    .eyebrow { letter-spacing: .14em; text-transform: uppercase; color: var(--accent-dark); font-weight: 800; font-size: 12px; }
+    h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; margin: 14px 0 18px; max-width: 950px; }
+    h2 { font-size: 30px; line-height: 1.18; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 28px; }
+    h3 { font-size: 21px; margin-top: 32px; }
+    h4 { font-size: 16px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+    p { margin: 12px 0; }
+    .subtitle { font-size: 20px; color: var(--muted); max-width: 900px; }
+    .meta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill { border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; background: rgba(255,255,255,.7); color: var(--muted); font-size: 14px; }
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 24px 0 36px;
+    }
+    .toc a {
+      display: block;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(20, 30, 10, 0.05);
+    }
+    .card h3, .card h4 { margin-top: 0; }
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid #cde9a8;
+      border-left: 6px solid var(--accent);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .caveat {
+      background: var(--warning);
+      border: 1px solid #eadf9f;
+      border-left: 6px solid #cf9b00;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; background: var(--paper); border-radius: 16px; overflow: hidden; }
+    th, td { border: 1px solid var(--line); padding: 12px 14px; vertical-align: top; }
+    th { background: #eef4e7; text-align: left; }
+    ul, ol { padding-left: 1.35rem; }
+    li { margin: 8px 0; }
+    .small { font-size: 14px; color: var(--muted); }
+    .diagram {
+      margin: 22px 0;
+      padding: 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 20px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .flow div {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      position: relative;
+    }
+    .flow strong { color: var(--accent-dark); display: block; margin-bottom: 5px; }
+    .source-list li { margin-bottom: 14px; }
+    sup a { text-decoration: none; font-weight: 800; }
+    .quote {
+      border-left: 4px solid var(--accent);
+      margin: 18px 0;
+      padding: 10px 18px;
+      color: var(--muted);
+      background: #fbfdf8;
+      border-radius: 0 14px 14px 0;
+    }
+    footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
+    @media print {
+      body { background: white; }
+      .page { max-width: none; padding: 0; }
+      header.hero, .card, table { box-shadow: none; }
+      a { color: #000; }
+      .toc { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">NVIDIA operating model</div>
+      <h1>Co-design and extreme co-design at NVIDIA</h1>
+      <p class="subtitle">A general explanation first, then a technical and organizational deep dive into what Jensen Huang appears to mean when he says NVIDIA is doing “extreme co-design.”</p>
+      <div class="meta">
+        <span class="pill">Prepared: May 24, 2026</span>
+        <span class="pill">Focus: AI factories, Vera Rubin, LPX, Dynamo, HR/management</span>
+        <span class="pill">Source base: NVIDIA technical articles + Huang interviews/transcripts</span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Table of contents">
+      <a href="#thesis">1. The thesis</a>
+      <a href="#general">2. General co-design</a>
+      <a href="#nvidia-definition">3. NVIDIA’s definition</a>
+      <a href="#method">4. The method</a>
+      <a href="#deep-dive">5. Technical deep dive</a>
+      <a href="#hr">6. HR and management</a>
+      <a href="#risks">7. Limits and risks</a>
+      <a href="#sources">8. Sources</a>
+    </nav>
+
+    <section id="thesis">
+      <h2>1. The thesis in one sentence</h2>
+      <div class="callout">
+        <strong>Co-design</strong> means optimizing several interdependent layers together instead of optimizing each part in isolation. <strong>Extreme co-design at NVIDIA</strong> means expanding the design boundary until the real bottleneck is inside the system NVIDIA can influence: chips, racks, networking, power, cooling, software, serving algorithms, developers, deployment, supply chain, and even the management system that coordinates all of it.
+      </div>
+      <p>The clearest public description is not a single “Jensen Huang playbook.” It is spread across NVIDIA’s Vera Rubin and LPX technical articles, plus Huang’s interviews with Lex Fridman and Patrick Collison. NVIDIA’s Vera Rubin article states the core architecture most directly: GPUs, CPUs, networking, security, software, power delivery, and cooling are designed as one system; the data center, not a single GPU server, is treated as the unit of compute.<sup><a href="#src-vera">[1]</a></sup></p>
+      <p>The HR implication is equally important: Huang says he avoids one-on-one meetings, keeps an unusually large direct staff, puts many experts in the same problem-solving room, and gives broad access to the reasoning behind decisions. That is not a management quirk detached from the technology; it is the organizational counterpart of the same design philosophy.<sup><a href="#src-lex">[8]</a></sup><sup><a href="#src-stripe">[9]</a></sup></p>
+    </section>
+
+    <section id="general">
+      <h2>2. General co-design: the simple idea</h2>
+      <p>In ordinary engineering organizations, layers are often optimized separately:</p>
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Typical isolated goal</th><th>Failure mode</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Chip</td><td>Maximize peak FLOPS or bandwidth</td><td>Looks fast on paper, but is underutilized in real workloads.</td></tr>
+          <tr><td>System</td><td>Fit components into a server or rack</td><td>Power, cooling, serviceability, or interconnect constraints erase chip-level gains.</td></tr>
+          <tr><td>Software</td><td>Support existing abstractions</td><td>Can’t exploit new hardware or can’t hide latency.</td></tr>
+          <tr><td>Operations</td><td>Run infrastructure reliably</td><td>Telemetry, failure recovery, security, and isolation become afterthoughts.</td></tr>
+          <tr><td>Business</td><td>Sell product units</td><td>The purchased unit does not match the customer’s economic unit, such as cost per token or tokens per watt.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Co-design</strong> rejects this. It says: define the real objective first, then design multiple layers together around that objective. In AI infrastructure, the objective is rarely “peak GPU speed.” It is closer to:</p>
+      <ul>
+        <li><strong>tokens per second per user</strong> for interactive products,</li>
+        <li><strong>tokens per watt</strong> for power-constrained AI factories,</li>
+        <li><strong>cost per token</strong> for business viability,</li>
+        <li><strong>tail latency</strong> for user-perceived quality,</li>
+        <li><strong>utilization</strong> across compute, memory, network, and storage,</li>
+        <li><strong>serviceability and uptime</strong> at rack, pod, and data-center scale.</li>
+      </ul>
+      <p>A useful mental model: <strong>co-design is bottleneck migration discipline.</strong> You improve one layer, discover the bottleneck moved somewhere else, and then refuse to leave that new bottleneck outside the design process.</p>
+
+      <h3>What co-design is not</h3>
+      <div class="grid">
+        <div class="card"><h3>Not “design by committee”</h3><p>Co-design does not mean every team gets equal veto power. It means the system objective is shared, and tradeoffs are made with visibility into cross-layer constraints.</p></div>
+        <div class="card"><h3>Not just vertical integration</h3><p>A company can own many layers and still optimize them badly. Co-design is about optimization across interfaces, not merely ownership.</p></div>
+        <div class="card"><h3>Not always worth it</h3><p>For stable workloads with commodity economics, modular interfaces may be better. Extreme co-design pays off when the workload is changing fast and bottlenecks are cross-layer.</p></div>
+      </div>
+    </section>
+
+    <section id="nvidia-definition">
+      <h2>3. NVIDIA’s version: why it becomes “extreme”</h2>
+      <p>NVIDIA’s usage becomes “extreme” because the design boundary keeps expanding. The company is not only co-designing GPU kernels with GPUs. It is co-designing the unit economics of AI production with the physical, digital, and organizational system that produces it.</p>
+      <p>NVIDIA’s Vera Rubin article explicitly frames extreme co-design as a platform approach across compute, networking, power delivery, cooling, and system architecture for AI factory scale.<sup><a href="#src-vera">[1]</a></sup> Other NVIDIA articles extend that logic to agentic workloads, low-latency inference, context memory, rack-scale systems, software orchestration, and token economics.<sup><a href="#src-agentic">[2]</a></sup><sup><a href="#src-lpx">[3]</a></sup><sup><a href="#src-scaleup">[4]</a></sup><sup><a href="#src-token-cost">[7]</a></sup></p>
+
+      <div class="diagram">Traditional optimization:
+
+    CPU team  → optimize CPU
+    GPU team  → optimize GPU
+    Network team → optimize network
+    Cooling team → optimize cooling
+    Software team → support what shipped
+
+NVIDIA-style extreme co-design:
+
+    Target workload economics
+          ↓
+    tokens/s/user + tokens/watt + latency + cost/token + uptime
+          ↓
+    jointly design chips + rack + interconnect + software + operations + supply chain
+          ↓
+    ship an AI-factory platform, not merely a faster component</div>
+
+      <h3>The key reframing: from chip to factory</h3>
+      <p>Huang often talks about an <strong>AI factory</strong>. The metaphor matters. A factory has inputs, throughput, energy constraints, downtime risk, quality requirements, and cost of production. Under that framing, a GPU is not the final product. It is one machine inside a production system whose output is intelligence, measured operationally as tokens, model quality, latency, and revenue-producing service capacity.</p>
+      <p>That is why NVIDIA’s technical articles talk so much about <strong>cost per token</strong>, <strong>throughput per megawatt</strong>, <strong>scale-up bandwidth</strong>, <strong>context memory</strong>, and <strong>rack-scale serviceability</strong>. These are factory metrics, not component metrics.</p>
+    </section>
+
+    <section id="method">
+      <h2>4. The method: NVIDIA’s extreme co-design loop</h2>
+      <p>Reconstructing from the sources, the method has seven steps.</p>
+
+      <div class="flow">
+        <div><strong>1. Reason from the future workload</strong>Infer the next dominant workload before it is fully mainstream.</div>
+        <div><strong>2. Convert it to economic metrics</strong>Tokens/sec/user, tokens/watt, cost/token, latency, uptime.</div>
+        <div><strong>3. Find the real bottlenecks</strong>Memory, networking, scheduling, power, cooling, serviceability, supply chain.</div>
+        <div><strong>4. Expand the design boundary</strong>Bring more layers into the joint optimization problem.</div>
+        <div><strong>5. Specialize components</strong>Give each chip/system/software layer a precise role.</div>
+        <div><strong>6. Orchestrate in software</strong>Use compilers, runtimes, frameworks, telemetry, and scheduling to make the system act as one.</div>
+        <div><strong>7. Mirror this in the organization</strong>Put experts in shared problem-solving loops with high information symmetry.</div>
+      </div>
+
+      <h3>Step 1: Reason from the future workload</h3>
+      <p>In the Lex Fridman interview, Huang says the agentic future can be reasoned through: a useful “digital worker” must access files, use tools, do research, interact with external systems, and manage information flows.<sup><a href="#src-lex">[8]</a></sup> NVIDIA’s agentic-systems article makes the same point technically: chatbots are linear; tool-using and agentic systems become variable, chained, and structurally probabilistic.<sup><a href="#src-agentic">[2]</a></sup></p>
+      <p>That is a major methodological point. NVIDIA is not waiting for the market to hand it a clean benchmark. It is inferring what the workload will become, then working backward from that future workload.</p>
+
+      <h3>Step 2: Convert the workload into economics</h3>
+      <p>Agentic applications are not merely “bigger chat.” They have long contexts, many tool calls, sub-agents, memory state, repeated decode loops, and low-latency expectations. NVIDIA’s article cites examples where agentic systems can consume far more tokens than standard chat and traces a live coding-agent session with hundreds of requests and context growth from thousands to more than 150K tokens before compaction.<sup><a href="#src-agentic">[2]</a></sup></p>
+      <p>Once the workload is translated into economics, the problem changes. The key question becomes: <strong>Can the infrastructure deliver premium interactivity without destroying throughput and power efficiency?</strong></p>
+
+      <h3>Step 3: Find the bottleneck frontier</h3>
+      <p>NVIDIA describes a throughput/interactivity tradeoff: batch workloads can maximize throughput, while interactive agents demand low latency. Pushing toward low latency often reduces throughput, which raises cost per token. NVIDIA argues that breaking this bottleneck requires a platform shift rather than a single faster processor.<sup><a href="#src-agentic">[2]</a></sup></p>
+
+      <h3>Step 4: Expand the boundary</h3>
+      <p>The boundary expands from GPU → server → rack → pod → data center → supply chain. NVIDIA’s Vera Rubin POD article describes five specialized rack-scale systems forming one cohesive platform, while the Vera Rubin platform article says the entire rack is engineered as an accelerator inside a larger AI factory.<sup><a href="#src-pod">[5]</a></sup><sup><a href="#src-vera">[1]</a></sup></p>
+
+      <h3>Step 5: Specialize without fragmenting</h3>
+      <p>The trick is not to make one universal chip do everything. It is to assign each bottleneck to the right element while preserving a unified programming and operating model.</p>
+      <table>
+        <thead>
+          <tr><th>Bottleneck</th><th>Specialized response in NVIDIA’s platform story</th><th>Why it matters</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Long-context prefill and transformer compute</td><td>Rubin GPUs with high throughput, HBM4, Transformer Engine, low-precision execution</td><td>Dense parallel compute and memory bandwidth are critical for processing large inputs and high-concurrency workloads.<sup><a href="#src-vera">[1]</a></sup></td></tr>
+          <tr><td>CPU-side orchestration and data movement</td><td>Vera CPU with custom Olympus cores, high memory bandwidth, coherent CPU-GPU memory</td><td>GPU utilization depends on feeding and coordinating GPUs efficiently.<sup><a href="#src-vera">[1]</a></sup></td></tr>
+          <tr><td>GPU-to-GPU communication</td><td>NVLink 6 and rack-scale all-to-all fabric</td><td>MoE routing, collectives, and synchronization-heavy workloads can become communication-bound.<sup><a href="#src-vera">[1]</a></sup></td></tr>
+          <tr><td>Low-latency decode</td><td>Groq 3 LPX / LPU path for deterministic token generation</td><td>Interactive inference exposes micro-jitter and small-batch latency directly to users.<sup><a href="#src-lpx">[3]</a></sup></td></tr>
+          <tr><td>Infrastructure overhead and security</td><td>BlueField-4 DPUs, ConnectX-9, Spectrum-X/Spectrum-6, ASTRA-style isolation</td><td>Networking, storage, telemetry, and security must not steal cycles or introduce noisy-neighbor behavior.<sup><a href="#src-vera">[1]</a></sup></td></tr>
+          <tr><td>Power and cooling limits</td><td>Liquid-cooled racks, modular service design, high-voltage data-center power initiatives</td><td>AI factories become power-constrained; physical infrastructure affects token economics.<sup><a href="#src-800v">[6]</a></sup></td></tr>
+          <tr><td>Software path inefficiency</td><td>CUDA, TensorRT-LLM, Dynamo, KV-aware routing, disaggregated serving, Mission Control</td><td>Delivered performance depends on orchestration, kernels, routing, and recovery, not only silicon specs.<sup><a href="#src-token-cost">[7]</a></sup></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Step 6: Make software the system integrator</h3>
+      <p>NVIDIA’s platform story repeatedly returns to software: CUDA, CUDA-X, TensorRT-LLM, Dynamo, AI Enterprise, NIM, NeMo, Mission Control, Run:ai functionality, telemetry, health checks, and autonomous recovery. In the extreme co-design frame, software is not a wrapper around hardware. It is the control plane that makes heterogeneous hardware behave like a coherent production system.<sup><a href="#src-vera">[1]</a></sup><sup><a href="#src-token-cost">[7]</a></sup></p>
+
+      <h3>Step 7: Make the organization match the architecture</h3>
+      <p>This is the HR hinge. If the product is a cross-layer system, the management system must force cross-layer visibility. Huang’s direct staff includes experts across memory, CPUs, optical systems, GPUs, architecture, algorithms, and design; he says problems are presented to a group and attacked collectively.<sup><a href="#src-lex">[8]</a></sup></p>
+    </section>
+
+    <section id="deep-dive">
+      <h2>5. Technical deep dive: what NVIDIA is co-designing</h2>
+
+      <h3>5.1 The workload: agents break the old serving model</h3>
+      <p>The older chatbot pattern is roughly linear: user prompt, model response, repeat. Tool use makes the sequence variable because tool outputs enter the context. Full agentic behavior makes the runtime path much harder to predict: agents call tools, spawn sub-agents, retain memory, compact context, and decide when to stop.<sup><a href="#src-agentic">[2]</a></sup></p>
+      <p>That creates three combined stresses:</p>
+      <ol>
+        <li><strong>Context stress:</strong> more tokens must be ingested, cached, routed, compacted, and sometimes reused.</li>
+        <li><strong>Latency stress:</strong> user-facing products need fast time-to-first-token and stable per-token latency.</li>
+        <li><strong>Economic stress:</strong> serving at low latency often lowers batch size and hardware utilization, increasing cost per token.</li>
+      </ol>
+      <p>This is why NVIDIA argues one processor is not enough. The workload has conflicting phases: some are throughput-dominated, others are latency-dominated, others are memory- or communication-dominated.<sup><a href="#src-agentic">[2]</a></sup></p>
+
+      <h3>5.2 The platform: Vera Rubin as a rack-scale compute unit</h3>
+      <p>NVIDIA’s Vera Rubin article says the platform is built from six new chips: Vera CPU, Rubin GPU, NVLink 6 switch, ConnectX-9, BlueField-4 DPU, and Spectrum-6 Ethernet switch.<sup><a href="#src-vera">[1]</a></sup> The point is not the list itself. The point is role specialization inside a common architecture:</p>
+      <ul>
+        <li><strong>Rubin GPU</strong> is the high-throughput transformer engine.</li>
+        <li><strong>Vera CPU</strong> handles orchestration, data movement, coherent memory, and CPU-side AI-factory work.</li>
+        <li><strong>NVLink 6</strong> turns 72 GPUs into a tightly coupled rack-scale accelerator.</li>
+        <li><strong>ConnectX and Spectrum</strong> connect racks and pods at scale.</li>
+        <li><strong>BlueField</strong> offloads and secures infrastructure services.</li>
+        <li><strong>Software</strong> makes these parts programmable, observable, and recoverable.</li>
+      </ul>
+      <p>In a conventional interpretation, these are components. In the co-design interpretation, each is a response to a bottleneck that would otherwise limit the whole AI factory.</p>
+
+      <h3>5.3 The seventh chip: LPX as latency specialization</h3>
+      <p>NVIDIA’s LPX article describes a heterogeneous inference path: Rubin GPUs remain the throughput workhorses for prefill, long-context processing, decode attention, and high-concurrency serving; LPX accelerates latency-sensitive decode components such as FFN and MoE expert execution.<sup><a href="#src-lpx">[3]</a></sup></p>
+      <p>This is an unusually clear example of co-design. NVIDIA does not merely say “add an accelerator.” It decomposes inference into phases and maps phases to engines:</p>
+      <table>
+        <thead><tr><th>Inference phase</th><th>Dominant pressure</th><th>Engine in NVIDIA’s story</th></tr></thead>
+        <tbody>
+          <tr><td>Prefill / context ingestion</td><td>Parallel compute, memory capacity, high bandwidth</td><td>Rubin GPU / NVL72</td></tr>
+          <tr><td>Decode attention over accumulated KV cache</td><td>Memory bandwidth and large-context attention</td><td>Rubin GPU / NVLink fabric</td></tr>
+          <tr><td>FFN / MoE expert execution in decode</td><td>Small-batch latency, deterministic timing, low jitter</td><td>Groq 3 LPX / LPU path</td></tr>
+          <tr><td>Routing between phases</td><td>KV awareness, workload cost prediction, data movement</td><td>NVIDIA Dynamo and serving software</td></tr>
+        </tbody>
+      </table>
+      <p>The “How Vera Rubin solves agentic AI’s scale-up problem” article states that Dynamo orchestrates an Attention-FFN Disaggregation loop: GPUs run decode attention, LPX accelerates FFN execution, and intermediate activations are exchanged each token through KV-aware transfers.<sup><a href="#src-scaleup">[4]</a></sup></p>
+
+      <h3>5.4 The interconnect: communication becomes compute’s equal</h3>
+      <p>MoE models and multi-agent workloads intensify cross-chip communication. NVIDIA’s scale-up article argues that conventional networking can introduce contention and jitter that are unacceptable for low-latency agentic decode. LPX addresses this with high-radix point-to-point links, compiler-scheduled data movement, and hardware timing methods intended to make many LPUs act more like a single coordinated system.<sup><a href="#src-scaleup">[4]</a></sup></p>
+      <p>This is co-design at the boundary between hardware and compiler. The network is not a generic packet fabric. The compiler reasons about communication timing as part of the execution plan.</p>
+
+      <h3>5.5 The memory hierarchy: context becomes infrastructure</h3>
+      <p>Agentic AI makes context state a first-class production asset. NVIDIA’s Vera Rubin article describes context memory storage as an AI-native infrastructure tier for cases where inference state outlives a single GPU execution window; it is intended to reduce redundant recomputation and avoid decode stalls when KV cache grows.<sup><a href="#src-vera">[1]</a></sup></p>
+      <p>The deeper point: once context becomes large and reusable, memory/storage decisions become part of model-serving economics. That is why co-design expands into storage and infrastructure, not just compute.</p>
+
+      <h3>5.6 The power system: physics enters the architecture</h3>
+      <p>NVIDIA’s 800 VDC article frames power delivery as a design bottleneck for megawatt-scale racks and future AI factories. It describes the limits of older rack-level power distribution, including space constraints, copper requirements, conversion losses, and failure points.<sup><a href="#src-800v">[6]</a></sup></p>
+      <p>That matters because at AI-factory scale, power is not a facilities problem outside computing. It directly affects throughput, deployment density, serviceability, and cost per token. Huang says power is a concern and ties extreme co-design to improving tokens per second per watt.<sup><a href="#src-lex">[8]</a></sup></p>
+
+      <h3>5.7 The software loop: performance continues after hardware ships</h3>
+      <p>NVIDIA’s MLPerf-oriented article says co-designed hardware, software, and models are needed for high AI-factory throughput and low token cost. It highlights software-side gains from TensorRT-LLM, Dynamo, kernel fusion, optimized attention parallelism, disaggregated serving, Wide Expert Parallel, Multi-Token Prediction, and KV-aware routing.<sup><a href="#src-token-cost">[7]</a></sup></p>
+      <p>This is a crucial practical lesson: extreme co-design is not only a pre-silicon design process. It continues after deployment as the software stack learns how to extract more useful throughput from the same installed hardware.</p>
+    </section>
+
+    <section id="hr">
+      <h2>6. HR and management: the organization is part of the system</h2>
+      <p>The HR aspects are not a soft afterthought. NVIDIA’s product architecture requires fast reconciliation of constraints across chips, systems, cooling, networking, compilers, model behavior, cloud deployment, supply chain, and customer economics. A conventional hierarchical organization tends to serialize those conversations. Huang’s management style tries to parallelize them.</p>
+
+      <h3>6.1 Large technical staff, fewer hierarchy layers</h3>
+      <p>In the Stripe conversation, Huang says NVIDIA’s leadership team is about 60 people and that they report to him. His stated reason is that hierarchy and information access matter; he wants people working from the same information and says a large direct staff removes layers.<sup><a href="#src-stripe">[9]</a></sup></p>
+      <p>In the Lex transcript, he describes that staff as filled with experts in memory, CPUs, optical, GPUs, architecture, algorithms, and design. That list is revealing: the staff composition mirrors the technical stack.<sup><a href="#src-lex">[8]</a></sup></p>
+
+      <h3>6.2 No one-on-ones as an information architecture choice</h3>
+      <p>Huang’s anti-one-on-one stance is often treated as eccentric. In the co-design frame, it has a clear logic: private channels create information asymmetry; information asymmetry slows cross-layer coordination. In the Stripe transcript, he says almost everything he says is said to everyone at the same time, because he does not think the company’s key operating information should be limited to one or two people.<sup><a href="#src-stripe">[9]</a></sup></p>
+      <p>In Lex’s interview, Huang connects this directly to extreme co-design: no conversation is ever one person; the group presents a problem and attacks it collectively. Even if the topic is a component such as cooling or networking, other experts listen because they may know how it affects power, memory, software, or system architecture.<sup><a href="#src-lex">[8]</a></sup></p>
+
+      <h3>6.3 Meetings are for problems, not reporting</h3>
+      <p>Huang tells Patrick Collison that he avoids regular operational reporting meetings and prefers problem, idea, brainstorming, or creation meetings. He describes the CEO as a “pinch hitter” who works on things that nobody else can or is addressing.<sup><a href="#src-stripe">[9]</a></sup></p>
+      <p>The implication: reporting meetings create low-value information transfer; problem meetings create high-value constraint resolution. In an extreme co-design organization, the expensive scarce resource is not presentation time. It is multidisciplinary attention.</p>
+
+      <h3>6.4 Feedback as shared training data</h3>
+      <p>Huang says he gives feedback in front of others because feedback is learning, and because private feedback deprives the group of the same lesson. He also says he may be wrong, but reasoning through the disagreement in front of everyone teaches the reasoning process.<sup><a href="#src-stripe">[9]</a></sup></p>
+      <p>This is culturally intense. Its benefit is accelerated shared learning. Its cost is that mistakes and weak reasoning become visible. The method requires senior people who can tolerate scrutiny and a culture where public correction is interpreted as performance development rather than humiliation.</p>
+
+      <h3>6.5 “Improve rather than fire” as capability building</h3>
+      <p>In the Stripe transcript, Huang says he would rather improve people than give up on them, and frames tough coaching as a belief that people can learn.<sup><a href="#src-stripe">[9]</a></sup> Secondary reporting from Business Insider similarly describes high expectations, intellectual honesty, and learning from mistakes as recurring themes in accounts from current and former NVIDIA employees.<sup><a href="#src-bi">[12]</a></sup></p>
+      <p>This connects to co-design because institutional knowledge is unusually valuable. A person who understands GPU architecture, customer constraints, supply-chain constraints, and model-serving economics is not easily replaceable. Extreme co-design increases the value of accumulated context.</p>
+
+      <h3>6.6 T5T emails: weak-signal capture</h3>
+      <p>Several secondary accounts describe NVIDIA’s “Top-5 Things” emails as a way for Huang to get concise signals from across the company and keep hierarchy flatter. Inc. and Fortune both report that these emails are meant to surface weak signals and avoid over-filtered status reporting.<sup><a href="#src-inc">[10]</a></sup><sup><a href="#src-fortune">[11]</a></sup></p>
+      <p>This fits the method: if extreme co-design starts from future workload inference, the organization needs early warning signals from customers, engineers, researchers, partners, and edge teams. T5T-style communication is a weak-signal radar.</p>
+
+      <h3>6.7 Ecosystem persuasion is part of HR at the boundary</h3>
+      <p>Huang’s management system extends outside NVIDIA. In Lex’s interview, he talks about informing CEOs upstream and downstream—memory, manufacturing, infrastructure, and power partners—so they invest ahead of demand. He also discusses how rack-scale systems shift integration and testing into the supply chain.<sup><a href="#src-lex">[8]</a></sup></p>
+      <p>This is “HR” in the broader operating-system sense: aligning people and institutions outside the company around a future architecture. NVIDIA cannot build an AI factory alone; it must cause suppliers, OEMs, cloud providers, power infrastructure companies, model builders, and developers to move in compatible directions.</p>
+
+      <h3>6.8 HR summary: what the people system is optimized for</h3>
+      <table>
+        <thead><tr><th>HR / management practice</th><th>What it optimizes for</th><th>Connection to co-design</th></tr></thead>
+        <tbody>
+          <tr><td>Large senior technical staff</td><td>Wide context at the top</td><td>Mirrors the full stack: memory, CPU, GPU, optical, software, algorithms, systems.</td></tr>
+          <tr><td>Few private one-on-ones</td><td>Information symmetry</td><td>Reduces hidden constraints and privileged access.</td></tr>
+          <tr><td>Group problem solving</td><td>Parallel constraint discovery</td><td>Cooling, power, memory, networking, and software experts can catch conflicts early.</td></tr>
+          <tr><td>Problem meetings over status meetings</td><td>Decision quality and speed</td><td>Focuses attention on bottlenecks rather than reports.</td></tr>
+          <tr><td>Public reasoning and feedback</td><td>Shared learning</td><td>Turns mistakes and tradeoffs into organizational training data.</td></tr>
+          <tr><td>Weak-signal email flow</td><td>Early detection</td><td>Helps infer future workloads before they become obvious.</td></tr>
+          <tr><td>Ecosystem persuasion</td><td>External alignment</td><td>Co-design includes suppliers, partners, data centers, and customers.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="risks">
+      <h2>7. Limits, risks, and where this does not apply</h2>
+      <h3>7.1 NVIDIA has not published a complete internal playbook</h3>
+      <p>The public material is detailed about technical architecture and unusually candid about Huang’s meeting philosophy, but it does not reveal the complete operating process: decision rights, review cadences, compensation mechanisms, conflict resolution, promotion criteria, or how tradeoffs are scored internally. So the reconstruction above should be read as a grounded inference from public sources, not as a verified internal manual.</p>
+
+      <h3>7.2 Vendor sources are not neutral</h3>
+      <p>NVIDIA’s technical blog is high-value for understanding NVIDIA’s own architecture, but it is still company-authored material. Performance claims such as throughput per megawatt, cost reductions, or revenue opportunity should be treated as NVIDIA claims unless independently benchmarked. The management sources are stronger where Huang is speaking directly, and weaker where secondary publications summarize anonymous employees or book excerpts.</p>
+
+      <h3>7.3 Extreme co-design can overfit</h3>
+      <p>The danger of co-design is that it can lock a company into an integrated architecture optimized for the wrong future. NVIDIA’s defense is to reason from scaling laws and workload economics, but the risk remains: if model architectures, serving patterns, or energy constraints evolve differently, some specialized layers may become less valuable.</p>
+
+      <h3>7.4 It can become too leader-dependent</h3>
+      <p>A 60-person expert staff and no-one-on-one information flow can work when the leader is technically deep, high-context, and extremely engaged. In a weaker leadership environment, the same structure could create noise, intimidation, bottlenecks, or performative meetings.</p>
+
+      <h3>7.5 It is not universally portable</h3>
+      <p>Most companies should not copy the surface practices. The deeper portable principle is:</p>
+      <div class="callout">
+        <strong>When the product is cross-layer, the organization must be cross-layer too.</strong> Use broad information sharing, issue-based meetings, and multidisciplinary decision-making when bottlenecks genuinely cross domains. Do not use “extreme co-design” as a slogan for endless meetings.</div>
+
+      <h3>How another company could apply the idea without copying NVIDIA</h3>
+      <ol>
+        <li><strong>Name the real production metric.</strong> Example: resolution time per support case, fraud prevented per dollar, training examples labeled per hour, claims processed per adjuster.</li>
+        <li><strong>Map the bottleneck chain.</strong> Identify where the metric is constrained: product UX, model quality, data pipeline, latency, sales process, compliance, human review, or infrastructure.</li>
+        <li><strong>Make cross-functional reviews issue-based.</strong> Do not hold status meetings. Bring the bottleneck, the evidence, and the people who own adjacent constraints.</li>
+        <li><strong>Keep information symmetric.</strong> Avoid executive-only facts when the work requires distributed reasoning.</li>
+        <li><strong>Choose interfaces deliberately.</strong> Some interfaces should stay modular; others should be co-designed because the cost of abstraction is too high.</li>
+        <li><strong>Use feedback as training data.</strong> Make reasoning visible enough that mistakes become shared learning, while avoiding gratuitous public embarrassment.</li>
+      </ol>
+    </section>
+
+    <section id="sources">
+      <h2>8. Sources and source notes</h2>
+      <p class="small">Links are included for auditability. NVIDIA technical sources explain NVIDIA’s own platform architecture; interview transcripts explain Huang’s management theory directly; secondary business press is used only for reported cultural practices such as T5T emails and internal leadership style.</p>
+      <ol class="source-list">
+        <li id="src-vera"><strong>NVIDIA Technical Blog:</strong> “Inside the NVIDIA Vera Rubin Platform: Six New Chips, One AI Supercomputer” — <a href="https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/">https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/</a></li>
+        <li id="src-agentic"><strong>NVIDIA Technical Blog:</strong> “Building for the Rising Complexity of Agentic Systems with Extreme Co-Design” — <a href="https://developer.nvidia.com/blog/building-for-the-rising-complexity-of-agentic-systems-with-extreme-co-design/">https://developer.nvidia.com/blog/building-for-the-rising-complexity-of-agentic-systems-with-extreme-co-design/</a></li>
+        <li id="src-lpx"><strong>NVIDIA Technical Blog:</strong> “Inside NVIDIA Groq 3 LPX: The Low-Latency Inference Accelerator for the NVIDIA Vera Rubin Platform” — <a href="https://developer.nvidia.com/blog/inside-nvidia-groq-3-lpx-the-low-latency-inference-accelerator-for-the-nvidia-vera-rubin-platform/">https://developer.nvidia.com/blog/inside-nvidia-groq-3-lpx-the-low-latency-inference-accelerator-for-the-nvidia-vera-rubin-platform/</a></li>
+        <li id="src-scaleup"><strong>NVIDIA Technical Blog:</strong> “How the NVIDIA Vera Rubin Platform is Solving Agentic AI’s Scale-Up Problem” — <a href="https://developer.nvidia.com/blog/how-the-nvidia-vera-rubin-platform-is-solving-agentic-ais-scale-up-problem/">https://developer.nvidia.com/blog/how-the-nvidia-vera-rubin-platform-is-solving-agentic-ais-scale-up-problem/</a></li>
+        <li id="src-pod"><strong>NVIDIA Technical Blog:</strong> “NVIDIA Vera Rubin POD: Seven Chips, Five Rack-Scale Systems, One AI Supercomputer” — <a href="https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/">https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/</a></li>
+        <li id="src-800v"><strong>NVIDIA Technical Blog:</strong> “NVIDIA 800 VDC Architecture Will Power the Next Generation of AI Factories” — <a href="https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/">https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/</a></li>
+        <li id="src-token-cost"><strong>NVIDIA Technical Blog:</strong> “NVIDIA Platform Delivers Lowest Token Cost Enabled by Extreme Co-Design” — <a href="https://developer.nvidia.com/blog/nvidia-platform-delivers-lowest-token-cost-enabled-by-extreme-co-design/">https://developer.nvidia.com/blog/nvidia-platform-delivers-lowest-token-cost-enabled-by-extreme-co-design/</a></li>
+        <li id="src-lex"><strong>Lex Fridman Podcast transcript:</strong> “Jensen Huang: NVIDIA — The $4 Trillion Company &amp; the AI Revolution” — <a href="https://lexfridman.com/jensen-huang-transcript/">https://lexfridman.com/jensen-huang-transcript/</a></li>
+        <li id="src-stripe"><strong>Stripe Sessions transcript:</strong> “A conversation with NVIDIA’s Jensen Huang” — <a href="https://stripe.com/fr/sessions/2024/a-conversation-with-nvidias-jensen-huang">https://stripe.com/fr/sessions/2024/a-conversation-with-nvidias-jensen-huang</a></li>
+        <li id="src-inc"><strong>Inc.:</strong> “How Jensen Huang Solicits Employee Emails to Keep Nvidia on Top” — <a href="https://www.inc.com/bruce-crumley/how-jensen-huang-solicits-employee-emails-to-keep-nvidia-on-top/91063262">https://www.inc.com/bruce-crumley/how-jensen-huang-solicits-employee-emails-to-keep-nvidia-on-top/91063262</a></li>
+        <li id="src-fortune"><strong>Fortune:</strong> “In the age of Slack and Zoom, Jensen Huang still swears by email to keep tabs on every corner of Nvidia” — <a href="https://fortune.com/2024/12/13/jensen-huang-email-nvidia-management-leadership-top-5-things-t5t/">https://fortune.com/2024/12/13/jensen-huang-email-nvidia-management-leadership-top-5-things-t5t/</a></li>
+        <li id="src-bi"><strong>Business Insider:</strong> “These Nvidians say Jensen Huang is a demanding perfectionist who demands ‘intellectual honesty’” — <a href="https://www.businessinsider.com/nvidia-jensen-huang-leadership-style-insiders-tough-boss-admit-mistakes-2024-6">https://www.businessinsider.com/nvidia-jensen-huang-leadership-style-insiders-tough-boss-admit-mistakes-2024-6</a></li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Prepared as a standalone HTML briefing. Use the browser’s print function to save as PDF if needed.</p>
+    </footer>
+  </main>
+</body>
+</html>

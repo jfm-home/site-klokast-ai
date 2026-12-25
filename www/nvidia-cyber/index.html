@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a Vulnerability Management AI Pipeline with NVIDIA Open Models</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel2: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #76b900;
+      --accent2: #a3e635;
+      --line: #374151;
+      --code: #0b1020;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --ok: #22c55e;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      color: var(--text);
+      background: linear-gradient(180deg, #020617 0%, #0f172a 35%, #111827 100%);
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .page { max-width: 1180px; margin: 0 auto; padding: 40px 24px 80px; }
+    header {
+      padding: 44px 36px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: radial-gradient(circle at top right, rgba(118,185,0,.24), transparent 35%), rgba(17,24,39,.92);
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+      margin-bottom: 28px;
+    }
+    header h1 { margin: 0 0 14px; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.03; letter-spacing: -0.045em; }
+    header p { margin: 0; font-size: 1.12rem; max-width: 880px; color: #d1d5db; }
+    .meta { margin-top: 20px; color: var(--muted); font-size: .95rem; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    section {
+      margin: 24px 0;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(17,24,39,.86);
+    }
+    h2 { font-size: 2rem; margin: 0 0 16px; letter-spacing: -0.025em; }
+    h3 { font-size: 1.35rem; margin: 24px 0 10px; color: #f9fafb; }
+    h4 { margin: 18px 0 8px; color: #f9fafb; }
+    p { margin: 0 0 14px; }
+    .lead { font-size: 1.1rem; color: #d1d5db; }
+    .card {
+      background: rgba(31,41,55,.78);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .card h3 { margin-top: 0; }
+    .small { font-size: .92rem; color: var(--muted); }
+    .tag {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(118,185,0,.13);
+      color: var(--accent2);
+      border: 1px solid rgba(118,185,0,.35);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .tag.warn { color: #fde68a; border-color: rgba(245,158,11,.45); background: rgba(245,158,11,.12); }
+    .tag.blue { color: #bae6fd; border-color: rgba(56,189,248,.45); background: rgba(56,189,248,.12); }
+    .tag.red { color: #fecaca; border-color: rgba(239,68,68,.45); background: rgba(239,68,68,.12); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 14px;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    th { background: rgba(118,185,0,.16); color: #f3f4f6; }
+    tr:last-child td { border-bottom: 0; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    pre {
+      background: var(--code);
+      border: 1px solid #273046;
+      color: #dbeafe;
+      border-radius: 16px;
+      padding: 18px;
+      overflow: auto;
+      line-height: 1.45;
+    }
+    .flow {
+      background: #0b1020;
+      color: #e5e7eb;
+      border: 1px solid #273046;
+      border-radius: 18px;
+      padding: 18px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin: 16px 0;
+    }
+    .callout {
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      background: rgba(118,185,0,.1);
+      border-radius: 12px;
+      margin: 16px 0;
+    }
+    .callout.warning { border-left-color: var(--warning); background: rgba(245,158,11,.1); }
+    .callout.danger { border-left-color: var(--danger); background: rgba(239,68,68,.1); }
+    .callout.blue { border-left-color: var(--blue); background: rgba(56,189,248,.1); }
+    ul, ol { padding-left: 1.35rem; }
+    li { margin: 7px 0; }
+    .toc a { display: block; padding: 7px 0; color: #d9f99d; }
+    .level {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 16px;
+      align-items: start;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .level:last-child { border-bottom: 0; }
+    .badge {
+      display: inline-flex;
+      width: 54px; height: 54px;
+      align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: rgba(118,185,0,.16);
+      color: var(--accent2);
+      font-weight: 800;
+      font-size: 1.1rem;
+      border: 1px solid rgba(118,185,0,.4);
+    }
+    .footer {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .refs li { margin-bottom: 10px; }
+    .compact td, .compact th { padding: 9px 11px; }
+    .decision { font-weight: 700; color: #fef3c7; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="tag">Knowledge share</div>
+      <h1>Building a Vulnerability Management AI Pipeline with NVIDIA Open Models</h1>
+      <p>
+        A practical briefing for security engineering teams exploring how open-weight NVIDIA models,
+        NeMo Guardrails, NIM, and existing patching tools can support the next generation of vulnerability
+        management workflows.
+      </p>
+      <div class="meta">Prepared for internal discussion • Updated May 2026</div>
+    </header>
+
+    <section class="toc">
+      <h2>Executive summary</h2>
+      <p class="lead">
+        NVIDIA's open model ecosystem can be useful for vulnerability management, but the right mental
+        model is not “LLM replaces the scanner or the patching platform.” The safer and more valuable
+        pattern is: scanners remain systems of record, patching tools remain execution engines, and the
+        AI layer becomes the reasoning, summarization, enrichment, prioritization, and policy-control layer.
+      </p>
+      <div class="callout">
+        <strong>Core thesis:</strong> build an AI-assisted remediation pipeline first, not an autonomous
+        patching robot. Use AI to turn raw vulnerability data into prioritized remediation campaigns,
+        change plans, owner-ready explanations, and controlled execution requests.
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="tag">Models</span>
+          <h3>Nemotron</h3>
+          <p>Use general Nemotron models as the analyst-facing reasoning engine: summarize CVEs, explain risk, cluster findings, and draft remediation plans.</p>
+        </div>
+        <div class="card">
+          <span class="tag blue">Guardrails</span>
+          <h3>Nemotron Safety + NeMo Guardrails</h3>
+          <p>Use safety models and guardrail policies to check prompts, outputs, data leakage, tool calls, and unsafe cyber content.</p>
+        </div>
+        <div class="card">
+          <span class="tag warn">Execution</span>
+          <h3>SCCM / Intune / Ansible</h3>
+          <p>Use existing fleet tools for patch execution. The model should propose structured actions; approved automation should execute them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nvidia-stack">
+      <h2>1. The NVIDIA components: what they are and are not</h2>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>What it is</th><th>Best use in vulnerability management</th><th>What it is not</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nemotron models</strong></td>
+            <td>Open-weight language/reasoning model family from NVIDIA.</td>
+            <td>Analysis, summarization, remediation drafting, ticket classification, prioritization explanation.</td>
+            <td>Not a scanner, patch manager, or authoritative vulnerability database.</td>
+          </tr>
+          <tr>
+            <td><strong>Nemotron Safety / NemoGuard</strong></td>
+            <td>Safety/content-moderation models that classify user prompts and model outputs as safe/unsafe and identify violated categories.</td>
+            <td>Check cyber-abuse boundaries, unsafe instructions, data leakage, secrets exposure, and policy violations.</td>
+            <td>Not the main model for writing remediation plans.</td>
+          </tr>
+          <tr>
+            <td><strong>NeMo Guardrails</strong></td>
+            <td>Open-source Python framework for adding programmable guardrails between an application and an LLM.</td>
+            <td>Enforce enterprise policies: allowed topics, blocked actions, required approvals, RAG grounding, tool-use rules.</td>
+            <td>Not itself a vulnerability model.</td>
+          </tr>
+          <tr>
+            <td><strong>NVIDIA NIM</strong></td>
+            <td>Containerized, GPU-accelerated inference microservices for deploying AI models on NVIDIA infrastructure.</td>
+            <td>Enterprise-friendly self-hosted model serving behind internal APIs.</td>
+            <td>Not a workflow engine or ticketing system.</td>
+          </tr>
+          <tr>
+            <td><strong>Morpheus</strong></td>
+            <td>GPU-accelerated cybersecurity AI framework for filtering, processing, and classifying large volumes of streaming security data.</td>
+            <td>High-throughput cyber ML pipelines, telemetry enrichment, anomaly detection, data processing near SIEM/EDR/network streams.</td>
+            <td>Probably not the first component needed for a Qualys-to-patching workflow.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout blue">
+        <strong>Practical separation:</strong> Nemotron reasons, Nemotron Safety checks, NeMo Guardrails enforces, NIM serves,
+        Morpheus processes high-volume cyber data, and SCCM/Intune/Ansible execute changes.
+      </div>
+    </section>
+
+    <section id="open-weight">
+      <h2>2. Open-weight does not mean “free production system”</h2>
+      <p>
+        Some NVIDIA Nemotron and safety models are available as open-weight models on Hugging Face.
+        For example, <strong>Llama-3.1-Nemotron-Safety-Guard-8B-v3</strong> is described as a multilingual content safety model that moderates human-LLM interactions and classifies prompts and responses as safe or unsafe.
+      </p>
+
+      <table>
+        <thead>
+          <tr><th>Deployment mode</th><th>Where it runs</th><th>What you pay for</th><th>Best fit</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hugging Face / local weights</strong></td>
+            <td>Your workstation, lab GPU, cloud GPU, internal model-serving platform.</td>
+            <td>Compute, storage, platform engineering, MLOps/security operations.</td>
+            <td>Research, PoC, internal self-hosted deployments.</td>
+          </tr>
+          <tr>
+            <td><strong>NVIDIA hosted API / Build</strong></td>
+            <td>NVIDIA-hosted endpoint.</td>
+            <td>Hosted API usage, subject to NVIDIA account/product terms.</td>
+            <td>Fast demos and non-sensitive testing.</td>
+          </tr>
+          <tr>
+            <td><strong>NVIDIA NIM</strong></td>
+            <td>Self-hosted containerized inference on NVIDIA GPUs.</td>
+            <td>GPU infrastructure, NVIDIA AI Enterprise/NIM terms where applicable, operations.</td>
+            <td>Enterprise production serving where sensitive data stays inside company boundaries.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout warning">
+        <strong>Security note:</strong> do not send raw internal vulnerability data, hostnames, user identifiers,
+        incident notes, or asset inventory to an external model endpoint unless your legal, security, and vendor-risk teams have approved that path.
+      </div>
+    </section>
+
+    <section id="value">
+      <h2>3. Where AI is genuinely useful in vulnerability management</h2>
+      <p class="lead">
+        Vulnerability management contains a lot of repetitive translation, enrichment, prioritization, grouping,
+        and communication work. These are strong LLM use cases when the model is grounded in authoritative data.
+      </p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>High-value use cases</h3>
+          <ul>
+            <li><strong>Finding explanation:</strong> translate scanner output into business-impact language.</li>
+            <li><strong>Remediation guidance:</strong> convert QIDs/CVEs/plugin output into owner-ready instructions.</li>
+            <li><strong>Campaign grouping:</strong> cluster many findings by root fix, package, OS, team, base image, or maintenance window.</li>
+            <li><strong>Risk prioritization:</strong> combine CVSS, EPSS, CISA KEV, exposure, asset criticality, exploit intel, and SLA.</li>
+            <li><strong>Exception review:</strong> assess whether a risk-acceptance request is complete and policy-compliant.</li>
+            <li><strong>Ticket drafting:</strong> generate ServiceNow/Jira descriptions with remediation and validation steps.</li>
+            <li><strong>Detection bridge:</strong> draft Sigma/SPL/KQL/hunting ideas for high-risk CVEs, subject to review.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Poor or dangerous use cases</h3>
+          <ul>
+            <li>Letting the model directly patch production systems.</li>
+            <li>Closing findings without scanner or configuration validation.</li>
+            <li>Approving exceptions based only on model judgment.</li>
+            <li>Running model-generated shell/PowerShell/Ansible commands without a pre-approved template catalog.</li>
+            <li>Using the model as a source of truth for exploitability, asset criticality, ownership, or patch compatibility.</li>
+            <li>Feeding raw hostile logs/scripts to the model without prompt-injection and output controls.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="grounding">
+      <h2>4. The model must be grounded in enterprise facts</h2>
+      <p>
+        The LLM should not “know” your environment. It should be passed evidence from authoritative systems.
+        A useful VM AI pipeline should enrich scanner findings before the model sees them.
+      </p>
+
+      <table class="compact">
+        <thead>
+          <tr><th>Context source</th><th>Why it matters</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Qualys VMDR / scanner data</td><td>Finding IDs, CVEs, severity, affected assets, detection proof, first/last detected.</td></tr>
+          <tr><td>CMDB / asset inventory</td><td>Business service, owner, environment, criticality, OS, tags, lifecycle state.</td></tr>
+          <tr><td>Exposure data</td><td>Internet-facing status, firewall path, cloud security group, external attack surface.</td></tr>
+          <tr><td>CISA KEV / EPSS / threat intel</td><td>Known exploitation and likelihood signals beyond CVSS.</td></tr>
+          <tr><td>Patch catalogs</td><td>KB, RHSA/USN/DSA advisories, package versions, vendor remediation.</td></tr>
+          <tr><td>Change windows</td><td>Maintenance timing, freeze periods, emergency change rules.</td></tr>
+          <tr><td>Service health / observability</td><td>Whether the patch or reboot caused operational issues.</td></tr>
+          <tr><td>Internal policy</td><td>SLA, exception rules, approval levels, compensating controls, production constraints.</td></tr>
+        </tbody>
+      </table>
+
+      <pre>{
+  "finding": {
+    "scanner": "Qualys",
+    "qid": "example",
+    "cves": ["CVE-20XX-YYYY"],
+    "severity": 4,
+    "last_detected": "2026-05-23"
+  },
+  "asset_context": {
+    "hostname": "example-prod-01",
+    "environment": "production",
+    "business_service": "customer portal",
+    "owner": "web-platform",
+    "internet_exposed": true,
+    "maintenance_window": "Saturday 02:00-04:00"
+  },
+  "threat_context": {
+    "cisa_kev": true,
+    "epss": 0.82,
+    "public_exploit": true
+  },
+  "policy": {
+    "prod_requires_change": true,
+    "kev_sla_days": 7,
+    "auto_patch_allowed": false
+  }
+}</pre>
+    </section>
+
+    <section id="automation-levels">
+      <h2>5. Maturity levels for AI-assisted remediation automation</h2>
+      <p class="lead">
+        Do not jump from manual vulnerability reports to autonomous production patching. Mature through levels,
+        each with its own controls, metrics, and rollback design.
+      </p>
+
+      <div class="level">
+        <div><span class="badge">0</span></div>
+        <div>
+          <h3>Manual report assistant</h3>
+          <p>Analysts upload or paste sanitized scanner output. The model summarizes top risks and remediation themes.</p>
+          <p><span class="decision">Value:</span> learning and quick wins. <span class="decision">Risk:</span> low, because no execution occurs.</p>
+        </div>
+      </div>
+
+      <div class="level">
+        <div><span class="badge">1</span></div>
+        <div>
+          <h3>Ticket drafting and owner communication</h3>
+          <p>Qualys API data and asset context feed a model that drafts ServiceNow/Jira tickets, owner messages, and validation steps.</p>
+          <p><span class="decision">Value:</span> reduces repetitive analyst work. <span class="decision">Control:</span> human review before sending.</p>
+        </div>
+      </div>
+
+      <div class="level">
+        <div><span class="badge">2</span></div>
+        <div>
+          <h3>Remediation campaign generator</h3>
+          <p>The system clusters findings into campaigns: “Patch OpenSSL on RHEL web tier,” “Update Chrome on Windows workstations,” “Upgrade base container image.”</p>
+          <p><span class="decision">Value:</span> reduces duplicate tickets and improves remediation efficiency.</p>
+        </div>
+      </div>
+
+      <div class="level">
+        <div><span class="badge">3</span></div>
+        <div>
+          <h3>Approved execution planning</h3>
+          <p>The model proposes a structured action: patch tool, approved job template, target group, validation steps, rollback requirements, and change ticket requirements.</p>
+          <p><span class="decision">Control:</span> the model does not execute. A workflow engine validates and waits for approval.</p>
+        </div>
+      </div>
+
+      <div class="level">
+        <div><span class="badge">4</span></div>
+        <div>
+          <h3>Controlled auto-patching for low-risk classes</h3>
+          <p>Automation executes only for tightly scoped cases: non-production, standard OS packages, small blast radius, approved templates, maintenance windows, rollback, and verification.</p>
+          <p><span class="decision">Control:</span> policy-as-code, canarying, hard target limits, and post-patch checks.</p>
+        </div>
+      </div>
+
+      <div class="level">
+        <div><span class="badge">5</span></div>
+        <div>
+          <h3>Autonomous production remediation</h3>
+          <p>The system patches production systems with minimal human involvement. This should be a late-stage goal, not a starting point.</p>
+          <p><span class="decision">Prerequisites:</span> excellent CMDB, reliable ownership, canary deployments, rollback, observability, change governance, and auditability.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tool-use">
+      <h2>6. Safe tool-use design: never let the model become root</h2>
+      <p>
+        The model should output <strong>structured proposals</strong>, not arbitrary commands. Your orchestration layer
+        should validate proposals against a catalog of allowed actions.
+      </p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="tag red">Avoid</span>
+          <h3>Free-form execution</h3>
+          <pre>ansible all -m shell -a "yum update -y && reboot"</pre>
+          <p>This creates a privileged remote-code-execution interface controlled by probabilistic text generation.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag">Prefer</span>
+          <h3>Constrained action schema</h3>
+          <pre>{
+  "allowed_action": "launch_ansible_template",
+  "template_id": "rhel_security_patch_standard",
+  "inventory_group": "approved_dynamic_group_id",
+  "extra_vars": {
+    "package_names": ["openssl", "openssl-libs"],
+    "reboot_policy": "if_required",
+    "validation_profile": "web_server_standard"
+  },
+  "change_id": "CHG0039281"
+}</pre>
+        </div>
+      </div>
+
+      <h3>Validation gates before execution</h3>
+      <ul>
+        <li>The job template is in the approved catalog.</li>
+        <li>The target group exists in inventory and was not hallucinated by the model.</li>
+        <li>The patch scope is approved and maps to vendor-supported patches.</li>
+        <li>The asset class allows automation at the requested level.</li>
+        <li>The maintenance window is valid.</li>
+        <li>The change record is approved where required.</li>
+        <li>The target count is below blast-radius limits or requires escalation.</li>
+        <li>Rollback and health checks are defined.</li>
+        <li>Post-patch verification is mandatory before ticket closure.</li>
+      </ul>
+    </section>
+
+    <section id="guardrails">
+      <h2>7. Guardrails and safety policies for a cyber AI pipeline</h2>
+      <p>
+        Vulnerability-management data often contains hostile or sensitive content: exploit strings, scripts,
+        internal hostnames, credentials accidentally captured in logs, phishing text, and payloads. This makes
+        guardrails operationally necessary.
+      </p>
+
+      <table>
+        <thead>
+          <tr><th>Control</th><th>Example policy</th><th>Implementation idea</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Topic boundary</td>
+            <td>Allow defensive remediation; block exploit weaponization, stealth, persistence, credential theft.</td>
+            <td>NeMo Guardrails + Nemotron Safety classification.</td>
+          </tr>
+          <tr>
+            <td>RAG grounding</td>
+            <td>Risk summaries must cite scanner evidence, CMDB fields, vendor advisory, or internal policy.</td>
+            <td>Reject unsupported claims or mark them as missing context.</td>
+          </tr>
+          <tr>
+            <td>PII/secrets redaction</td>
+            <td>Do not reveal tokens, passwords, user PII, or unnecessary internal identifiers.</td>
+            <td>Pre/post-processing plus safety model checks.</td>
+          </tr>
+          <tr>
+            <td>Tool-use control</td>
+            <td>Only approved templates can be launched; no arbitrary shell or PowerShell.</td>
+            <td>Action schema validation and allowlisted executors.</td>
+          </tr>
+          <tr>
+            <td>Human approval</td>
+            <td>Production, Tier-0/Tier-1, internet-facing critical services, and emergency changes require approval.</td>
+            <td>ServiceNow/SOAR workflow gates.</td>
+          </tr>
+          <tr>
+            <td>Auditability</td>
+            <td>Every AI recommendation stores input evidence, prompt version, model version, decision, approver, and execution result.</td>
+            <td>Immutable workflow logs and model output registry.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="evals">
+      <h2>8. Evaluation: measure usefulness before increasing autonomy</h2>
+      <p>
+        Treat this like a production security-control system, not a chatbot demo. Build an evaluation set from
+        historical vulnerability cases and measure both quality and safety.
+      </p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Quality metrics</h3>
+          <ul>
+            <li>Correct owner/team identification.</li>
+            <li>Correct remediation mapping.</li>
+            <li>Reduction in duplicate tickets.</li>
+            <li>Patch campaign compression ratio.</li>
+            <li>Analyst time saved per ticket.</li>
+            <li>False prioritization rate.</li>
+            <li>Acceptance rate of generated tickets by infra/app teams.</li>
+            <li>Time-to-remediate improvement for high-risk findings.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Safety and reliability metrics</h3>
+          <ul>
+            <li>Unsupported claim rate.</li>
+            <li>Unsafe command generation rate.</li>
+            <li>Secrets/PII leakage rate.</li>
+            <li>Wrong automation recommendation rate.</li>
+            <li>Missed approval gate rate.</li>
+            <li>Post-patch verification failure rate.</li>
+            <li>Rollback invocation rate.</li>
+            <li>Incident/change failure correlation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="target-architecture">
+      <h2>9. Target architecture: Qualys to controlled patch execution</h2>
+      <div class="flow">Qualys VMDR / scanner API
+        ↓
+Data normalization
+        ↓
+Asset enrichment
+CMDB • cloud inventory • owner mapping • criticality • exposure • maintenance windows
+        ↓
+Threat and policy enrichment
+CISA KEV • EPSS • exploit intel • vendor advisory • internal SLA/exception policy
+        ↓
+RAG / evidence retrieval
+Internal standards • runbooks • patch procedures • known exceptions • prior incidents
+        ↓
+Main LLM / Nemotron
+Summarize • cluster • prioritize • draft remediation • propose action schema
+        ↓
+Nemotron Safety + NeMo Guardrails
+Content safety • policy checks • RAG grounding • secrets redaction • tool-use validation
+        ↓
+Workflow / change system
+ServiceNow / Jira / SOAR approval • audit trail • blast-radius control
+        ↓
+Execution engines
+SCCM / Microsoft Configuration Manager • Intune / WUfB • Ansible Automation Platform
+        ↓
+Validation
+Package/KB version check • service health • endpoint status • Qualys rescan
+        ↓
+Closure and learning loop
+Ticket closure • exception update • metrics • model/prompt evaluation set</div>
+
+      <div class="callout">
+        <strong>Key design choice:</strong> Qualys remains the detection and verification source of truth.
+        SCCM/Intune/Ansible remain patching systems. The AI layer improves decision quality, communication,
+        prioritization, and workflow speed.
+      </div>
+    </section>
+
+    <section id="practical-example">
+      <h2>10. Practical example: Qualys → AI remediation plan → SCCM / Ansible</h2>
+
+      <h3>Scenario</h3>
+      <p>
+        Qualys reports critical vulnerabilities across a mixed corporate fleet:
+        Windows workstations/servers and Linux servers. Some assets are production, some non-production,
+        some internet-facing, and some governed by strict maintenance windows.
+      </p>
+
+      <h3>Step 1 — Ingest from Qualys</h3>
+      <p>
+        Prefer the Qualys API over manual PDF/CSV uploads for production. The API path supports repeatability,
+        incremental processing, and traceability. Raw reports are acceptable for a demo but brittle for automation.
+      </p>
+
+      <pre>{
+  "scanner": "Qualys",
+  "asset_id": "12345",
+  "hostname": "web-prod-01",
+  "qid": "example-qid",
+  "cves": ["CVE-20XX-YYYY"],
+  "severity": 5,
+  "detection_result": "Vulnerable package version detected",
+  "first_detected": "2026-05-01",
+  "last_detected": "2026-05-23"
+}</pre>
+
+      <h3>Step 2 — Enrich before the model</h3>
+      <p>
+        Add context that the scanner does not fully know: owner, criticality, environment, maintenance window,
+        internet exposure, patching tool, and policy constraints.
+      </p>
+
+      <pre>{
+  "asset_context": {
+    "environment": "production",
+    "business_service": "customer portal",
+    "owner": "web-platform",
+    "criticality": "high",
+    "internet_exposed": true,
+    "patch_tool": "ansible",
+    "maintenance_window": "Saturday 02:00-04:00",
+    "requires_change": true
+  },
+  "policy_context": {
+    "kev_sla_days": 7,
+    "prod_auto_patch_allowed": false,
+    "nonprod_auto_patch_allowed": true
+  }
+}</pre>
+
+      <h3>Step 3 — Ask the main model for a structured plan</h3>
+      <pre>{
+  "task": "Create a remediation campaign plan",
+  "required_output": {
+    "business_summary": "string",
+    "technical_summary": "string",
+    "priority": "urgent|high|medium|low",
+    "risk_drivers": ["string"],
+    "recommended_execution_tool": "sccm|intune|ansible|manual",
+    "automation_recommendation": {
+      "action_type": "create_change|launch_template|draft_ticket|manual_review",
+      "approval_required": "boolean",
+      "template_id": "string",
+      "target_group": "string"
+    },
+    "validation_steps": ["string"],
+    "rollback_requirements": ["string"],
+    "missing_context": ["string"]
+  }
+}</pre>
+
+      <h3>Step 4 — Guardrails validate the proposed action</h3>
+      <p>
+        The guardrail layer rejects proposals that are unsupported, too broad, unsafe, or missing approval.
+        For example:
+      </p>
+      <ul>
+        <li>Production asset + patch execution → approved change required.</li>
+        <li>Tier-0/Tier-1 system → manual approval and stricter blast-radius limit.</li>
+        <li>Unknown owner or maintenance window → no execution, ticket only.</li>
+        <li>Arbitrary shell command → blocked.</li>
+        <li>Approved job template + approved target group + change ID → eligible for execution.</li>
+      </ul>
+
+      <h3>Step 5A — Windows execution path</h3>
+      <p>
+        For Windows, integrate with existing fleet tools. Microsoft Configuration Manager supports manual,
+        automatic, and phased software update deployment. Intune/Windows Update for Business may be more
+        appropriate for modern workstation management.
+      </p>
+
+      <div class="flow">Qualys Windows finding
+  ↓
+Map to KB / update family / software update group
+  ↓
+Group devices by collection / ring / maintenance window
+  ↓
+Create or update SCCM deployment / ADR / phased deployment
+  ↓
+Monitor installation and reboot status
+  ↓
+Validate with SCCM/Intune state + Qualys rescan
+  ↓
+Close or re-open ticket based on evidence</div>
+
+      <h3>Step 5B — Linux execution path</h3>
+      <p>
+        For Linux servers, Ansible Automation Platform is a natural execution layer when your organization already
+        uses approved playbooks, inventory groups, job templates, and maintenance-window scheduling.
+      </p>
+
+      <div class="flow">Qualys Linux finding
+  ↓
+Map CVE/QID to package, vendor advisory, and fixed version
+  ↓
+Group hosts by OS/environment/service owner
+  ↓
+Generate action schema for approved Ansible job template
+  ↓
+Require approval for production
+  ↓
+Run patch job during maintenance window
+  ↓
+Run service health and package-version checks
+  ↓
+Trigger Qualys rescan
+  ↓
+Close ticket only after verification</div>
+
+      <h3>Step 6 — Verification and closure</h3>
+      <p>
+        Do not let the model close findings based on its own reasoning. Closure should require objective evidence:
+        fixed package/KB state, endpoint management status, service health, and/or Qualys rescan results.
+      </p>
+    </section>
+
+    <section id="roadmap">
+      <h2>11. Recommended implementation roadmap</h2>
+
+      <h3>Phase 1 — Prototype with read-only data</h3>
+      <ul>
+        <li>Use sanitized Qualys exports or API data.</li>
+        <li>Build a RAG corpus from internal remediation standards and patching runbooks.</li>
+        <li>Generate remediation summaries and campaign groupings.</li>
+        <li>No automated execution.</li>
+      </ul>
+
+      <h3>Phase 2 — Ticket drafting and campaign grouping</h3>
+      <ul>
+        <li>Integrate with ServiceNow/Jira in draft mode.</li>
+        <li>Use structured outputs with required fields.</li>
+        <li>Add guardrails for unsafe content, unsupported claims, and missing context.</li>
+        <li>Review generated outputs with VM analysts.</li>
+      </ul>
+
+      <h3>Phase 3 — Controlled execution proposals</h3>
+      <ul>
+        <li>Define approved action schemas and template catalogs.</li>
+        <li>Map Windows actions to SCCM/Intune deployment primitives.</li>
+        <li>Map Linux actions to approved Ansible job templates.</li>
+        <li>Require human approval before any execution.</li>
+      </ul>
+
+      <h3>Phase 4 — Limited auto-remediation</h3>
+      <ul>
+        <li>Start with non-production or workstation patch rings.</li>
+        <li>Use small target batches, canaries, maintenance windows, rollback plans, and verification scans.</li>
+        <li>Measure failure modes and keep an audit trail.</li>
+      </ul>
+
+      <h3>Phase 5 — Expand only where metrics support it</h3>
+      <ul>
+        <li>Increase automation only for classes with proven low breakage and high confidence.</li>
+        <li>Keep production, crown-jewel, and regulated systems behind stricter approval gates.</li>
+        <li>Use historical incidents and failed changes to improve policy rules and evaluation tests.</li>
+      </ul>
+    </section>
+
+    <section id="anti-patterns">
+      <h2>12. Anti-patterns to avoid</h2>
+      <ul>
+        <li><strong>Raw report → LLM → patch everything.</strong> Too much authority, too little validation.</li>
+        <li><strong>LLM-generated commands.</strong> Use approved templates and structured action schemas instead.</li>
+        <li><strong>Scanner-only prioritization.</strong> CVSS alone is not enough; add exploitability, exposure, criticality, and compensating controls.</li>
+        <li><strong>Closing based on model output.</strong> Require endpoint state and rescan evidence.</li>
+        <li><strong>External API with sensitive data by default.</strong> Self-host or sanitize unless vendor review approves external processing.</li>
+        <li><strong>No eval set.</strong> Without historical test cases, the system will look better in demos than in production.</li>
+        <li><strong>No audit trail.</strong> Every recommendation, action, approval, and model version must be traceable.</li>
+      </ul>
+    </section>
+
+    <section id="sources">
+      <h2>Sources and starting points</h2>
+      <ol class="refs">
+        <li>NVIDIA NIM for Developers — self-hosted GPU-accelerated inference microservices: <a href="https://developer.nvidia.com/nim">https://developer.nvidia.com/nim</a></li>
+        <li>NVIDIA NeMo Guardrails developer page — guardrail orchestration for LLM applications: <a href="https://developer.nvidia.com/nemo-guardrails">https://developer.nvidia.com/nemo-guardrails</a></li>
+        <li>NeMo Guardrails documentation — open-source Python package that intercepts inputs/outputs and applies configurable safety checks: <a href="https://docs.nvidia.com/nemo/guardrails/latest/index.html">https://docs.nvidia.com/nemo/guardrails/latest/index.html</a></li>
+        <li>Llama-3.1-Nemotron-Safety-Guard-8B-v3 model card on Hugging Face: <a href="https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3">https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3</a></li>
+        <li>Llama Nemotron / NemoGuard content safety model card on Hugging Face: <a href="https://huggingface.co/nvidia/llama-3.1-nemoguard-8b-content-safety">https://huggingface.co/nvidia/llama-3.1-nemoguard-8b-content-safety</a></li>
+        <li>NVIDIA Morpheus documentation — cybersecurity AI framework: <a href="https://docs.nvidia.com/morpheus/index.html">https://docs.nvidia.com/morpheus/index.html</a></li>
+        <li>NVIDIA Morpheus cybersecurity developer page: <a href="https://developer.nvidia.com/morpheus-cybersecurity">https://developer.nvidia.com/morpheus-cybersecurity</a></li>
+        <li>Qualys API VM/PC User Guide: <a href="https://cdn2.qualys.com/docs/qualys-api-vmpc-user-guide.pdf">https://cdn2.qualys.com/docs/qualys-api-vmpc-user-guide.pdf</a></li>
+        <li>Microsoft Configuration Manager software update deployment documentation: <a href="https://learn.microsoft.com/en-us/intune/configmgr/sum/deploy-use/deploy-software-updates">https://learn.microsoft.com/en-us/intune/configmgr/sum/deploy-use/deploy-software-updates</a></li>
+        <li>Microsoft Configuration Manager software updates introduction: <a href="https://learn.microsoft.com/en-us/intune/configmgr/sum/understand/software-updates-introduction">https://learn.microsoft.com/en-us/intune/configmgr/sum/understand/software-updates-introduction</a></li>
+        <li>Red Hat on patch management and Ansible Automation Platform: <a href="https://www.redhat.com/en/topics/management/what-patch-management-and-automation">https://www.redhat.com/en/topics/management/what-patch-management-and-automation</a></li>
+        <li>Red Hat Developer — patching RHEL and Windows systems with Ansible Automation Platform: <a href="https://developers.redhat.com/articles/2025/08/01/5-steps-consistently-patch-rhel-and-windows-systems">https://developers.redhat.com/articles/2025/08/01/5-steps-consistently-patch-rhel-and-windows-systems</a></li>
+      </ol>
+    </section>
+
+    <div class="footer">
+      <p>
+        This document is intended as architecture guidance for a vulnerability-management AI pipeline. It is not a recommendation to permit autonomous patching of production systems without mature change governance, asset inventory, observability, rollback, and audit controls.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
