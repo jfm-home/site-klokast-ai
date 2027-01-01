@@ -12,7 +12,7 @@ publishes the directory `www/`.
 
 ## « Sous la surface »
 
-`www/howto-ai/` explains artificial intelligence in French: one opening page,
+`www/souslasurface/` explains artificial intelligence in French: one opening page,
 nine chapters and a logbook. Each page is complete HTML. The header, the list of
 chapters and the footer are the same text in each page: change them everywhere.
 
