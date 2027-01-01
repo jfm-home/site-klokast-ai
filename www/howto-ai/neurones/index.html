@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Une machine à boutons · Sous la surface</title>
+<meta name="description" content="Avec quoi sont faits tous ces calculs ? Ouvrons la machine.">
+<meta property="og:title" content="Une machine à boutons · Sous la surface">
+<meta property="og:description" content="Avec quoi sont faits tous ces calculs ? Ouvrons la machine.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.klokast.ai/howto-ai/neurones/">
+<meta property="og:image" content="https://www.klokast.ai/howto-ai/assets/apercu.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b3c50">
+<link rel="canonical" href="https://www.klokast.ai/howto-ai/neurones/">
+<link rel="icon" href="../assets/icone.svg?v=1" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-z="5" data-m="600,1500">
+<header class="barre"><a class="titre" href="../">Sous la surface</a><span class="prof" aria-hidden="true">−600 m</span><a class="lien" href="../#p1" data-index><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg><span class="mot">Paliers</span></a><button type="button" data-son-bouton aria-pressed="false" aria-label="Son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="onde" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="muet" d="m16 9.500 5 5m0-5-5 5"/></svg><span class="mot">Son</span></button></header><dialog class="index" aria-label="Les neuf paliers"><div class="haut"><h2>Les neuf paliers</h2><button class="btn" type="button" data-ferme>Fermer</button></div><ol class="paliers"><li><a href="../surface/"><span class="m">0 m</span><b>Le mot d’après</b><i>Deviner la suite : tout part de là</i></a></li><li><a href="../tokens/"><span class="m">−10 m</span><b>Des mots en miettes</b><i>Comment la langue devient des nombres</i></a></li><li><a href="../carte/"><span class="m">−50 m</span><b>La carte du sens</b><i>Des mots que l’on additionne</i></a></li><li><a href="../attention/"><span class="m">−200 m</span><b>Le fil de la phrase</b><i>L’attention, l’invention de 2017</i></a></li><li><a href="../neurones/" aria-current=page><span class="m">−600 m</span><b>Une machine à boutons</b><i>Un réseau de neurones, ouvert devant vous</i></a></li><li><a href="../descente/"><span class="m">−1 500 m</span><b>La descente</b><i>L’entraînement : élevez votre propre IA</i></a></li><li><a href="../echelle/"><span class="m">−3 800 m</span><b>Le vertige du nombre</b><i>D’où vient la surprise</i></a></li><li><a href="../assistant/"><span class="m">−6 000 m</span><b>L’élève et ses maîtres</b><i>Répondre, raisonner, se tromper</i></a></li><li><a href="../abysses/"><span class="m">−10 900 m</span><b>Ce que personne n’a écrit</b><i>Ce que l’on trouve à l’intérieur</i></a></li><li><a href="../carnet/"><span class="m"></span><b>Le carnet de bord</b><i>Lexique, sources, fabrication</i></a></li></ol></dialog>
+<main>
+<section class="scene s-poulpe" data-son="abysse"><canvas class="eau" data-d=".48" data-l=".12" aria-hidden="true"></canvas><canvas class="bete poulpe" data-faune="poulpe" aria-hidden="true"></canvas><p class="prof-g">−600 m</p><h1>Une machine à boutons</h1><p class="lead">Avec quoi sont faits tous ces calculs ? Ouvrons la machine.</p></section>
+<article>
+<p class="passer"><span>Lecture : 8 minutes.</span><span>Vous savez ce qu’est un réseau de neurones ? <a href="../descente/">Passez au palier suivant</a>.</span></p>
+<p>Le poulpe possède environ cinq cents millions de neurones, dont les deux tiers se trouvent dans ses bras. Aucun de ces neurones n’est intelligent. Le poulpe, lui, ouvre des bocaux.</p>
+<p>L’intelligence ne loge donc pas dans la pièce, mais dans l’assemblage. C’est vrai du poulpe, de vous, et, d’une autre façon, de la machine que nous allons ouvrir.</p>
+
+<h2>Un neurone, ou presque</h2>
+<p>Un neurone artificiel n’a de commun avec le vôtre que le nom et une vague inspiration. C’est une toute petite opération : multiplier, additionner, décider. En voici un, chargé d’une question simple. <span class="nb">Faut-il</span> prendre la mer ?</p>
+<div class="labo large" id="neurone"><h3>Un neurone qui décide</h3><p class="mode">Changez la météo avec les curseurs. Changez son caractère avec les boutons « importance ».</p>
+<div class="plan deux"><div class="reglages"></div><div><svg viewBox="0 0 420 280" aria-hidden="true"></svg><p class="verdict" role="status"></p></div></div><p class="note vu"></p></div>
+<p>Vous venez de régler une IA. Les trois nombres « importance » s’appellent des <strong>paramètres</strong>, ou des <strong>poids</strong>. Ce sont des boutons de réglage, rien de plus. Avec les mêmes boutons tournés autrement, le même neurone devient un marin téméraire, ou un marin qui ne sort jamais.</p>
+
+<h2>Cent six neurones savent lire</h2>
+<p>Un neurone seul ne décide que de choses simples. Mais la réponse de l’un peut devenir la question d’un autre. <span class="nb">Empilons-les</span>. Le réseau ci-dessous compte 106 neurones et 52 650 boutons. Il a appris à lire sur soixante mille chiffres écrits à la main.</p>
+<div class="labo large" id="chiffres"><h3>Dessinez un chiffre</h3><p class="mode">Avec le doigt ou la souris, en grand. Puis regardez le signal traverser le réseau, de gauche à droite.</p>
+<div class="plan ardoise"><div><canvas id="ardoise" role="img" aria-label="Ardoise pour dessiner un chiffre"></canvas><div class="rang"><button class="btn" type="button" data-efface>Effacer</button><button class="btn" type="button" data-modele="3">Un 3</button><button class="btn" type="button" data-modele="4">Un 4</button><button class="btn" type="button" data-modele="7">Un 7</button></div></div><canvas id="reseau" aria-hidden="true"></canvas><div class="dix" aria-hidden="true"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></div></div>
+<p class="note vu" role="status">Le réseau se prépare…</p></div>
+<p><span class="nb">Trompez-le</span>. Penchez votre 7, <span class="nb">barrez-le</span>, faites un 4 ouvert. Il s’en sort le plus souvent, parfois non. Il ne suit aucune règle, et c’est ce qui le rend souple.</p>
+
+<h2>Où est l’intelligence, dans tout cela ?</h2>
+<p><span class="nb">Cherchons-la</span>. Voici le programme, en entier. C’est lui qui vient de lire votre chiffre.</p>
+<div class="labo"><pre tabindex="0"><code>pour chaque étage du réseau :
+    pour chaque neurone de l’étage :
+        total = son seuil
+        pour chaque signal reçu :
+            total += signal × poids
+        s’il est négatif, total = 0
+    les totaux deviennent les signaux de l’étage suivant
+la réponse est le neurone le plus fort du dernier étage</code></pre></div>
+<p><span class="nb">Relisez-le</span>. Nulle part il n’est question de chiffres, de boucles ou de barres obliques. Ce programme pourrait aussi bien reconnaître des visages, ou jouer aux échecs. Voici maintenant un minuscule extrait de ses réglages :</p>
+<div class="labo"><pre class="nombres" tabindex="0"><code id="extrait">…</code></pre><p class="note">96 des 52 650 nombres du réseau. Ce sont les vrais.</p></div>
+<p>Tout ce que la machine sait des chiffres est là. Et c’est illisible.</p>
+</article>
+<section class="moment" data-son="cloche"><p>L’intelligence d’une IA n’est pas dans son programme.</p><p>Elle est dans la position de ses boutons.</p></section>
+<article>
+<p>C’est le renversement qu’il faut saisir, car il répond à la moitié de notre question. Le code informatique n’a pas « créé » l’intelligence. Il a fourni le meuble : des rangées de boutons, et de quoi les relier. Le code d’un grand modèle tient en quelques pages. Ses boutons rempliraient des bibliothèques.</p>
+<details class="fond"><summary>Un cran plus profond : ce que regardent les premiers neurones</summary>
+<p>Chaque carré montre un neurone du premier étage, avec les zones de l’ardoise qui l’excitent, en vert, et celles qui le freinent, en orange. On s’attendait à des boucles et des barres bien nettes. On trouve des taches étranges, qui fonctionnent pourtant.</p>
+<div class="filtres" id="filtres" role="img" aria-label="Poids de 32 neurones du premier étage"></div>
+<p>La petite règle « s’il est négatif, total = 0 » a l’air anodine. Sans elle, empiler dix étages reviendrait à n’en avoir qu’un. C’est elle qui permet au réseau de tracer des frontières courbes, et donc de dire des choses subtiles.</p></details>
+<div class="retenir"><h2>À retenir</h2><p>Un réseau de neurones est un assemblage de multiplications et d’additions. Ce qu’il sait tient dans ses réglages, et non dans son programme.</p></div>
+</article>
+</main>
+<a class="suite z" data-z="6" href="../descente/"><span class="q"><span>Des milliards de boutons, et personne pour les tourner. Comment la machine <span class="nb">apprend-elle</span> ?</span></span><span class="t">La descente</span><span class="p">Descendre à −1 500 m</span></a>
+<section class="demande z" data-z="5" id="question"><form class="question" data-page="neurones"><h2>Une question vous est venue ?</h2><label for="q">Posez-la ici, même si elle vous semble naïve. Ce sont les meilleures. Une remarque ou un désaccord sont aussi les bienvenus.</label><textarea id="q" name="q" maxlength="900" required></textarea><div class="rang"><p class="note">Envoi anonyme, sans réponse personnelle.<br>N’écrivez rien de confidentiel.</p><button class="btn fort" type="submit">Envoyer</button></div><p class="etat" role="status"></p></form></section><footer><p><a href="../">Sous la surface</a>, une plongée dans l’intelligence artificielle. <a href="../carnet/">Carnet de bord : lexique, sources et fabrication</a>.</p><p>Écrit, dessiné et mis en son par une IA, à la demande d’un humain. <a href="/">Retour à klokast.ai</a></p></footer>
+<script src="../assets/mer.js?v=1"></script><script src="../assets/faune.js?v=1"></script><script src="../assets/p5.js?v=1"></script>
+</body>
+</html>

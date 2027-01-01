@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Des mots en miettes · Sous la surface</title>
+<meta name="description" content="Un ordinateur ne connaît que les nombres. Que voit-il quand vous écrivez « bonjour » ?">
+<meta property="og:title" content="Des mots en miettes · Sous la surface">
+<meta property="og:description" content="Un ordinateur ne connaît que les nombres. Que voit-il quand vous écrivez « bonjour » ?">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.klokast.ai/howto-ai/tokens/">
+<meta property="og:image" content="https://www.klokast.ai/howto-ai/assets/apercu.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b9e5e2">
+<link rel="canonical" href="https://www.klokast.ai/howto-ai/tokens/">
+<link rel="icon" href="../assets/icone.svg?v=1" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-z="2" data-m="10,50">
+<header class="barre"><a class="titre" href="../">Sous la surface</a><span class="prof" aria-hidden="true">−10 m</span><a class="lien" href="../#p1" data-index><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg><span class="mot">Paliers</span></a><button type="button" data-son-bouton aria-pressed="false" aria-label="Son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="onde" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="muet" d="m16 9.500 5 5m0-5-5 5"/></svg><span class="mot">Son</span></button></header><dialog class="index" aria-label="Les neuf paliers"><div class="haut"><h2>Les neuf paliers</h2><button class="btn" type="button" data-ferme>Fermer</button></div><ol class="paliers"><li><a href="../surface/"><span class="m">0 m</span><b>Le mot d’après</b><i>Deviner la suite : tout part de là</i></a></li><li><a href="../tokens/" aria-current=page><span class="m">−10 m</span><b>Des mots en miettes</b><i>Comment la langue devient des nombres</i></a></li><li><a href="../carte/"><span class="m">−50 m</span><b>La carte du sens</b><i>Des mots que l’on additionne</i></a></li><li><a href="../attention/"><span class="m">−200 m</span><b>Le fil de la phrase</b><i>L’attention, l’invention de 2017</i></a></li><li><a href="../neurones/"><span class="m">−600 m</span><b>Une machine à boutons</b><i>Un réseau de neurones, ouvert devant vous</i></a></li><li><a href="../descente/"><span class="m">−1 500 m</span><b>La descente</b><i>L’entraînement : élevez votre propre IA</i></a></li><li><a href="../echelle/"><span class="m">−3 800 m</span><b>Le vertige du nombre</b><i>D’où vient la surprise</i></a></li><li><a href="../assistant/"><span class="m">−6 000 m</span><b>L’élève et ses maîtres</b><i>Répondre, raisonner, se tromper</i></a></li><li><a href="../abysses/"><span class="m">−10 900 m</span><b>Ce que personne n’a écrit</b><i>Ce que l’on trouve à l’intérieur</i></a></li><li><a href="../carnet/"><span class="m"></span><b>Le carnet de bord</b><i>Lexique, sources, fabrication</i></a></li></ol></dialog>
+<main>
+<section class="scene s-banc" data-son="vague"><canvas class="eau" data-d=".09" data-l=".12" aria-hidden="true"></canvas><canvas class="bete" id="banc" aria-hidden="true"></canvas><p class="prof-g">−10 m</p><h1>Des mots en miettes</h1><p class="lead">Un ordinateur ne connaît que les nombres. Que <span class="nb">voit-il</span> quand vous écrivez « bonjour » ?</p></section>
+<article>
+<p class="passer"><span>Lecture : 5 minutes.</span><span>Les tokens vous sont familiers ? <a href="../carte/">Passez au palier suivant</a>.</span></p>
+<p>Un ordinateur ne sait pas lire. Il sait additionner. Avant toute chose, il faut donc changer votre phrase en nombres.</p>
+<p>Première idée : donner un numéro à chaque mot. Mais il y a trop de mots. Les conjugaisons, les noms propres, les mots inventés ce matin, les fautes de frappe : aucun dictionnaire n’y suffit.</p>
+<p>Deuxième idée : donner un numéro à chaque lettre. Cette fois, il y a trop peu de sens. Une lettre ne dit presque rien, et il en faut des centaines pour une seule idée.</p>
+<p>La solution se tient entre les deux. On découpe le texte en <strong>morceaux</strong>, ni lettres ni mots, qu’on appelle des <strong>tokens</strong>, des « jetons ».</p>
+
+<h2>Comment trouver les bons morceaux ?</h2>
+<p>On ne les choisit pas. On les laisse apparaître. On part des lettres, on cherche la paire la plus fréquente, et on la soude : en français, <em>e</em> et <em>s</em> se collent très tôt. Puis on recommence avec la paire suivante, des milliers de fois. Les syllabes se forment, puis les mots courants.</p>
+<div class="labo large" id="decoupe"><h3>Le découpeur</h3><p class="mode">Écrivez ce que vous voulez, puis déplacez le curseur pour souder les lettres. Sous chaque morceau figure son numéro : c’est la seule chose que la machine verra.</p>
+<div class="plan"><label class="sr" for="phrase">Votre phrase</label><input type="text" id="phrase" maxlength="160" autocomplete="off" value="Le capitaine contemple la mer.">
+<div class="jetons" aria-live="off"></div>
+<label class="curseur" for="soude"><span>Soudures : <output for="soude">…</output></span><input id="soude" type="range" min="0" max="7" step="1" value="2"><span class="bornes"><span>lettres seules</span><span>6 000 soudures</span></span></label>
+<p class="note vu" role="status"></p>
+<div class="rang"><button class="btn" type="button" data-t="Le capitaine contemple la mer.">Une phrase de marin</button><button class="btn" type="button" data-t="Mon ordinateur est en panne.">Une phrase d’aujourd’hui</button><button class="btn" type="button" data-t="anticonstitutionnellement">Un mot très long</button></div></div></div>
+<p>Ce découpeur est authentique. Il a appris ses morceaux dans le roman de Jules Verne, et cela se voit : « capitaine » tient d’un seul tenant, tandis que « ordinateur », inconnu en 1870, vole en éclats. Un découpeur porte la trace de ce qu’il a lu.</p>
+
+<h2>Trois conséquences inattendues</h2>
+<h3>La machine ne voit pas les lettres</h3>
+<p>Combien de « l » dans « parallèle » ? Pour vous, il suffit de regarder. La machine, elle, a reçu deux ou trois numéros. On lui demande de compter des lettres qu’elle n’a jamais vues. Longtemps, les meilleures IA du monde ont trébuché sur cette question d’enfant, et l’on s’est moqué d’elles. Ce n’était pas de la bêtise. C’était de la myopie.</p>
+<h3>Toutes les langues ne paient pas le même prix</h3>
+<p>Les morceaux viennent surtout de textes anglais. L’anglais se découpe donc en peu de morceaux, le français en un peu plus, et certaines langues d’Asie ou d’Afrique en beaucoup plus. Pour dire la même chose, la machine y travaille davantage.</p>
+<h3>Tout se compte en tokens</h3>
+<p>La mémoire d’une conversation, le prix d’un service, la vitesse d’une réponse : tout se mesure en tokens. Comptez, en gros, trois mots pour quatre tokens en anglais, un peu moins de mots en français.</p>
+<details class="fond"><summary>Un cran plus profond : la taille du vocabulaire</summary>
+<p>Les grands modèles connaissent le plus souvent entre cent mille et deux cent mille morceaux. À chaque pas, ils calculent donc autant de probabilités, une par morceau, pour n’en garder qu’un seul.</p>
+<p>La méthode des soudures se nomme <em>byte pair encoding</em>. Elle date de 1994 et servait à compresser des fichiers. Elle a trouvé sa seconde vie vingt ans plus tard, dans la traduction automatique. L’histoire de l’IA est pleine de ces outils sortis d’un autre tiroir.</p></details>
+<div class="retenir"><h2>À retenir</h2><p>La machine ne voit ni lettres ni mots. Elle voit une suite de numéros, un par morceau.</p></div>
+</article>
+</main>
+<a class="suite z" data-z="3" href="../carte/"><span class="q"><span>Un numéro ne dit rien de la chose qu’il désigne. Comment un nombre <span class="nb">peut-il</span> avoir un sens ?</span></span><span class="t">La carte du sens</span><span class="p">Descendre à −50 m</span></a>
+<section class="demande z" data-z="2" id="question"><form class="question" data-page="tokens"><h2>Une question vous est venue ?</h2><label for="q">Posez-la ici, même si elle vous semble naïve. Ce sont les meilleures. Une remarque ou un désaccord sont aussi les bienvenus.</label><textarea id="q" name="q" maxlength="900" required></textarea><div class="rang"><p class="note">Envoi anonyme, sans réponse personnelle.<br>N’écrivez rien de confidentiel.</p><button class="btn fort" type="submit">Envoyer</button></div><p class="etat" role="status"></p></form></section><footer><p><a href="../">Sous la surface</a>, une plongée dans l’intelligence artificielle. <a href="../carnet/">Carnet de bord : lexique, sources et fabrication</a>.</p><p>Écrit, dessiné et mis en son par une IA, à la demande d’un humain. <a href="/">Retour à klokast.ai</a></p></footer>
+<script src="../assets/mer.js?v=1"></script><script src="../assets/faune.js?v=1"></script><script src="../assets/p2.js?v=1"></script>
+</body>
+</html>

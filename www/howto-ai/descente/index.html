@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La descente · Sous la surface</title>
+<meta name="description" content="Des milliards de boutons, et personne pour les tourner. Comment la machine apprend-elle ?">
+<meta property="og:title" content="La descente · Sous la surface">
+<meta property="og:description" content="Des milliards de boutons, et personne pour les tourner. Comment la machine apprend-elle ?">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.klokast.ai/howto-ai/descente/">
+<meta property="og:image" content="https://www.klokast.ai/howto-ai/assets/apercu.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082b3c">
+<link rel="canonical" href="https://www.klokast.ai/howto-ai/descente/">
+<link rel="icon" href="../assets/icone.svg?v=1" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-z="6" data-m="1500,3800">
+<header class="barre"><a class="titre" href="../">Sous la surface</a><span class="prof" aria-hidden="true">−1 500 m</span><a class="lien" href="../#p1" data-index><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg><span class="mot">Paliers</span></a><button type="button" data-son-bouton aria-pressed="false" aria-label="Son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="onde" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="muet" d="m16 9.500 5 5m0-5-5 5"/></svg><span class="mot">Son</span></button></header><dialog class="index" aria-label="Les neuf paliers"><div class="haut"><h2>Les neuf paliers</h2><button class="btn" type="button" data-ferme>Fermer</button></div><ol class="paliers"><li><a href="../surface/"><span class="m">0 m</span><b>Le mot d’après</b><i>Deviner la suite : tout part de là</i></a></li><li><a href="../tokens/"><span class="m">−10 m</span><b>Des mots en miettes</b><i>Comment la langue devient des nombres</i></a></li><li><a href="../carte/"><span class="m">−50 m</span><b>La carte du sens</b><i>Des mots que l’on additionne</i></a></li><li><a href="../attention/"><span class="m">−200 m</span><b>Le fil de la phrase</b><i>L’attention, l’invention de 2017</i></a></li><li><a href="../neurones/"><span class="m">−600 m</span><b>Une machine à boutons</b><i>Un réseau de neurones, ouvert devant vous</i></a></li><li><a href="../descente/" aria-current=page><span class="m">−1 500 m</span><b>La descente</b><i>L’entraînement : élevez votre propre IA</i></a></li><li><a href="../echelle/"><span class="m">−3 800 m</span><b>Le vertige du nombre</b><i>D’où vient la surprise</i></a></li><li><a href="../assistant/"><span class="m">−6 000 m</span><b>L’élève et ses maîtres</b><i>Répondre, raisonner, se tromper</i></a></li><li><a href="../abysses/"><span class="m">−10 900 m</span><b>Ce que personne n’a écrit</b><i>Ce que l’on trouve à l’intérieur</i></a></li><li><a href="../carnet/"><span class="m"></span><b>Le carnet de bord</b><i>Lexique, sources, fabrication</i></a></li></ol></dialog>
+<main>
+<section class="scene s-relief" data-son="abysse"><canvas class="eau" data-d=".60" data-l=".12" aria-hidden="true"></canvas><canvas class="bete relief" data-faune="relief" aria-hidden="true"></canvas><p class="prof-g">−1 500 m</p><h1>La descente</h1><p class="lead">Des milliards de boutons, et personne pour les tourner. Comment la machine <span class="nb">apprend-elle</span> ?</p></section>
+<article>
+<p class="passer"><span>Lecture : 9 minutes.</span><span>Vous connaissez la descente de gradient ? <a href="../echelle/">Passez au palier suivant</a>.</span></p>
+<p>Un grand modèle compte des centaines de milliards de boutons. Même à raison d’un par seconde, il faudrait des milliers d’années pour les régler à la main. Alors qui les a tournés ?</p>
+<p>Personne. Ils se sont réglés par essais et erreurs, selon une méthode qui tient en quatre lignes.</p>
+<ol class="pas"><li><span><strong>Deviner.</strong> On montre un texte à la machine, en cachant le mot suivant. Elle parie.</span></li><li><span><strong>Mesurer.</strong> On découvre le vrai mot. L’écart entre le pari et la réalité donne un nombre : l’erreur.</span></li><li><span><strong>Corriger.</strong> On tourne chaque bouton d’un cheveu, dans le sens qui réduit l’erreur.</span></li><li><span><strong>Recommencer.</strong> Des milliards de fois.</span></li></ol>
+
+<h2>Descendre sans rien voir</h2>
+<p>Mais comment connaître le bon sens ? Imaginez un fond marin dans le noir complet. L’endroit où vous êtes, c’est le réglage actuel des boutons. L’altitude, c’est l’erreur. Vous cherchez le point le plus bas. Vous ne voyez rien, mais vous sentez la pente sous vos pieds. Alors vous faites un pas vers le bas, et vous recommencez.</p>
+<div class="labo large"><h3>Une sonde dans le noir</h3><p class="mode">Touchez la carte pour lâcher la sonde. Plus c’est sombre, plus c’est profond, et plus l’erreur est faible.</p>
+<div class="plan nu"><canvas id="fond" class="t3" role="img" aria-label="Carte marine : la sonde descend la pente vers le point le plus profond"></canvas></div>
+<div class="sous"><label class="curseur" for="pas">Longueur des pas<input id="pas" type="range" min="0" max="100" value="48"><span class="bornes"><span>prudents</span><span>immenses</span></span></label><button class="btn fort" type="button" id="sonde">Lâcher au hasard</button></div><p class="note vu" role="status">La sonde attend.</p></div>
+<p>Essayez des pas minuscules, puis des pas immenses. Trouvez le creux trompeur, où la sonde se croit arrivée. Ce sont les vrais soucis des ingénieurs, à une différence près : cette carte a deux dimensions, une par bouton. La leur en a des centaines de milliards.</p>
+<p>La méthode s’appelle la <strong>descente de gradient</strong>. Le gradient, c’est la pente. Et le calcul qui donne la pente de tous les boutons d’un coup, en remontant le réseau de la sortie vers l’entrée, se nomme la <strong>rétropropagation</strong>. David Rumelhart, Geoffrey Hinton et Ronald Williams l’ont rendue célèbre en 1986. Hinton a reçu le prix Nobel de physique en 2024, avec John Hopfield, pour ses travaux sur les réseaux de neurones.</p>
+
+<h2>Un maître inépuisable</h2>
+<p>D’ordinaire, un élève a besoin d’un professeur pour corriger ses copies. C’est lent, et cher. L’astuce est ici presque trop simple : le texte contient déjà la correction. Cachez un mot, <span class="nb">demandez-le</span>, <span class="nb">découvrez-le</span>. Chaque page de chaque livre devient une centaine d’exercices corrigés, gratuits. Tout ce que l’humanité a écrit se transforme en cahier de devoirs.</p>
+
+<h2>À vous d’en élever une</h2>
+<p>Voici une machine toute neuve. Ses 44 430 boutons sont réglés au hasard. Elle ne sait rien du français, pas même qu’il existe des mots. Elle va lire <em>Vingt mille lieues sous les mers</em>, lettre après lettre, ici, dans votre navigateur. Ce n’est pas un film : chaque lecteur de cette page obtient une machine différente.</p>
+<div class="labo large" id="apprenti"><h3>Votre machine</h3><p class="mode">Lancez les leçons, puis laissez-lui deux ou trois minutes. Vous pouvez continuer votre lecture en attendant.</p>
+<div class="plan deux"><div><div class="rang"><button class="btn fort" type="button" data-go>Commencer les leçons</button></div><p class="note vu" role="status">Elle n’a encore rien lu.</p><canvas class="courbe" role="img" aria-label="Courbe de l’erreur, qui descend au fil des exercices"></canvas><p class="note">L’erreur au fil des leçons. Elle chute d’abord, puis chaque progrès coûte plus cher.</p></div><div class="pages" aria-live="off"></div></div></div>
+<p>D’abord, du bruit. Puis des espaces, à peu près à la bonne cadence. Puis des voyelles entre les consonnes. Puis « de », « la », « les ». Et bientôt des mots qui n’existent pas, mais qui sonnent français : personne d’autre qu’un francophone ne saurait dire pourquoi.</p>
+<p>Personne ne lui a parlé de syllabes, d’articles ou de pluriel. Elle les a trouvés, parce qu’ils aident à deviner.</p>
+</article>
+<section class="moment" data-son="abysse"><p>On ne lui a pas appris le français.</p><p>On lui a appris à se tromper un peu moins, et le français est venu.</p></section>
+<article>
+<details class="fond"><summary>Un cran plus profond : que mesure l’erreur ?</summary>
+<p>Elle mesure la surprise. Si la machine donnait 90 % de chances à la bonne lettre, la surprise est faible. Si elle lui donnait 1 %, la surprise est grande. On prend le logarithme de cette probabilité, changé de signe, et l’on fait la moyenne.</p>
+<p>Au départ, votre machine hésite également entre quarante-six signes, d’où une erreur proche de 3,8. Vers 1,6, elle hésite en moyenne entre cinq signes. Claude Shannon, le père de la théorie de l’information, avait mesuré la même chose en 1951, avec des volontaires humains qui devinaient un texte lettre à lettre.</p></details>
+<div class="retenir"><h2>À retenir</h2><p>Entraîner une IA, c’est lui faire deviner la suite, mesurer son erreur, et tourner un peu tous ses boutons. Des milliards de fois.</p></div>
+</article>
+</main>
+<a class="suite z" data-z="7" href="../echelle/"><span class="q"><span>Votre élève bafouille. Que se <span class="nb">passe-t-il</span> si on lui donne un million de fois plus de boutons ?</span></span><span class="t">Le vertige du nombre</span><span class="p">Descendre à −3 800 m</span></a>
+<section class="demande z" data-z="6" id="question"><form class="question" data-page="descente"><h2>Une question vous est venue ?</h2><label for="q">Posez-la ici, même si elle vous semble naïve. Ce sont les meilleures. Une remarque ou un désaccord sont aussi les bienvenus.</label><textarea id="q" name="q" maxlength="900" required></textarea><div class="rang"><p class="note">Envoi anonyme, sans réponse personnelle.<br>N’écrivez rien de confidentiel.</p><button class="btn fort" type="submit">Envoyer</button></div><p class="etat" role="status"></p></form></section><footer><p><a href="../">Sous la surface</a>, une plongée dans l’intelligence artificielle. <a href="../carnet/">Carnet de bord : lexique, sources et fabrication</a>.</p><p>Écrit, dessiné et mis en son par une IA, à la demande d’un humain. <a href="/">Retour à klokast.ai</a></p></footer>
+<script src="../assets/mer.js?v=1"></script><script src="../assets/faune.js?v=1"></script><script src="../assets/p6.js?v=1"></script>
+</body>
+</html>

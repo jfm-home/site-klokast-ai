@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le fil de la phrase · Sous la surface</title>
+<meta name="description" content="Un mot n’a pas de sens tout seul. Comment la machine lit-elle entre les mots ?">
+<meta property="og:title" content="Le fil de la phrase · Sous la surface">
+<meta property="og:description" content="Un mot n’a pas de sens tout seul. Comment la machine lit-elle entre les mots ?">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.klokast.ai/howto-ai/attention/">
+<meta property="og:image" content="https://www.klokast.ai/howto-ai/assets/apercu.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14586d">
+<link rel="canonical" href="https://www.klokast.ai/howto-ai/attention/">
+<link rel="icon" href="../assets/icone.svg?v=1" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-z="4" data-m="200,600">
+<header class="barre"><a class="titre" href="../">Sous la surface</a><span class="prof" aria-hidden="true">−200 m</span><a class="lien" href="../#p1" data-index><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg><span class="mot">Paliers</span></a><button type="button" data-son-bouton aria-pressed="false" aria-label="Son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="onde" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="muet" d="m16 9.500 5 5m0-5-5 5"/></svg><span class="mot">Son</span></button></header><dialog class="index" aria-label="Les neuf paliers"><div class="haut"><h2>Les neuf paliers</h2><button class="btn" type="button" data-ferme>Fermer</button></div><ol class="paliers"><li><a href="../surface/"><span class="m">0 m</span><b>Le mot d’après</b><i>Deviner la suite : tout part de là</i></a></li><li><a href="../tokens/"><span class="m">−10 m</span><b>Des mots en miettes</b><i>Comment la langue devient des nombres</i></a></li><li><a href="../carte/"><span class="m">−50 m</span><b>La carte du sens</b><i>Des mots que l’on additionne</i></a></li><li><a href="../attention/" aria-current=page><span class="m">−200 m</span><b>Le fil de la phrase</b><i>L’attention, l’invention de 2017</i></a></li><li><a href="../neurones/"><span class="m">−600 m</span><b>Une machine à boutons</b><i>Un réseau de neurones, ouvert devant vous</i></a></li><li><a href="../descente/"><span class="m">−1 500 m</span><b>La descente</b><i>L’entraînement : élevez votre propre IA</i></a></li><li><a href="../echelle/"><span class="m">−3 800 m</span><b>Le vertige du nombre</b><i>D’où vient la surprise</i></a></li><li><a href="../assistant/"><span class="m">−6 000 m</span><b>L’élève et ses maîtres</b><i>Répondre, raisonner, se tromper</i></a></li><li><a href="../abysses/"><span class="m">−10 900 m</span><b>Ce que personne n’a écrit</b><i>Ce que l’on trouve à l’intérieur</i></a></li><li><a href="../carnet/"><span class="m"></span><b>Le carnet de bord</b><i>Lexique, sources, fabrication</i></a></li></ol></dialog>
+<main>
+<section class="scene s-raie" data-son="abysse"><canvas class="eau" data-d=".36" data-l=".14" aria-hidden="true"></canvas><canvas class="bete raie" data-faune="raie" aria-hidden="true"></canvas><p class="prof-g">−200 m</p><h1>Le fil de la phrase</h1><p class="lead">Un mot n’a pas de sens tout seul. Comment la machine <span class="nb">lit-elle</span> entre les mots ?</p></section>
+<article>
+<p class="passer"><span>Lecture : 8 minutes.</span><span>L’attention n’a plus de secret pour vous ? <a href="../neurones/">Passez au palier suivant</a>.</span></p>
+<p>« L’avocat est mûr. » « L’avocat est en retard. » Vous n’avez pas hésité une seconde. Pourtant, c’est le même mot. Ce sont les autres qui ont choisi pour vous.</p>
+<p>Au palier précédent, chaque mot avait une place, et une seule. C’est commode pour « piano », intenable pour « avocat ». Le sens ne loge pas dans les mots. Il circule entre eux. La machine doit donc apprendre à lire comme vous : en laissant chaque mot regarder les autres.</p>
+<div class="labo large"><h3>Qui regarde qui ?</h3><p class="mode">Changez de phrase, puis touchez n’importe quel mot pour voir vers où va son regard. Plus le trait est épais, plus le regard insiste.</p>
+<div class="rang"><button class="btn" type="button" data-p="grand">… trop grand</button><button class="btn" type="button" data-p="petit">… trop petit</button><button class="btn" type="button" data-p="mur">L’avocat mûr</button><button class="btn" type="button" data-p="proces">L’avocat préparé</button></div>
+<div class="plan regards" id="regards"><svg aria-hidden="true"></svg><div class="ligne"></div><p class="note vu" role="status"></p></div>
+<p class="note">Schéma simplifié. Les épaisseurs ont été fixées à la main pour l’explication ; dans un vrai modèle, c’est l’apprentissage qui les règle.</p></div>
+<p>Regardez bien les deux premières phrases. Un seul mot change, à la toute fin, et « il » ne désigne plus la même chose. Aucune règle de grammaire ne permet de trancher : il faut savoir qu’un objet trop grand n’entre pas, et qu’un contenant trop petit n’accueille rien. Les linguistes utilisaient ce genre de phrases pour mettre les machines en échec. Elles ont tenu longtemps.</p>
+
+<h2>Une question, une étiquette</h2>
+<p>Le mécanisme s’appelle l’<strong>attention</strong>. Il ressemble à une salle de réception. Chaque mot y entre avec trois choses :</p>
+<ol class="pas"><li><span><strong>Une question.</strong> « Il » demande : qui, ici, est un nom masculin qui pourrait être trop grand ?</span></li><li><span><strong>Une étiquette.</strong> « Trophée » annonce : je suis un objet, masculin, encombrant.</span></li><li><span><strong>Un message.</strong> Quand une question et une étiquette s’accordent, le message passe de l’une à l’autre.</span></li></ol>
+<p>Tous les mots font cela en même temps. Et ils ne posent pas une seule question, mais des dizaines en parallèle : l’une suit les pronoms, une autre les accords, une autre le ton. Puis tout recommence à l’étage supérieur, avec des mots déjà enrichis par l’étage d’avant.</p>
+<div class="labo"><h3>Le voyage du mot « il »</h3><div class="plan couches" id="couches"><p class="niveau"></p><p class="sens"></p><p class="note"></p><label class="curseur" for="couche"><span class="sr">Profondeur dans le modèle</span><input id="couche" type="range" min="0" max="3" step="1" value="0"><span class="bornes"><span>entrée</span><span>sortie</span></span></label></div><p class="note">Évocation écrite à la main, d’après ce que les chercheurs observent dans les modèles.</p></div>
+<p>À l’entrée, deux lettres. À la sortie, tout un fragment de situation. GPT-3, en 2020, comptait déjà 96 étages.</p>
+
+<h2>Huit auteurs, un titre de chanson</h2>
+<p>En 2017, huit chercheurs, alors chez Google, publient un article au titre malicieux : <em>Attention Is All You Need</em>, « l’attention est tout ce qu’il vous faut ». Ils cherchent à améliorer la traduction automatique. Leur machine, le <strong>Transformer</strong>, lit tous les mots d’un coup au lieu de les suivre un par un. C’est le T de ChatGPT.</p>
+<p>Lire d’un coup, c’est aussi pouvoir répartir le travail entre des milliers de puces. On pouvait désormais construire beaucoup plus grand. Presque toute l’IA d’aujourd’hui descend de ces quelques pages.</p>
+<p>La distance à laquelle un mot peut regarder en arrière s’appelle la <strong>fenêtre de contexte</strong>. Notre petite machine de la surface voyait deux mots. Les plus grands modèles acceptent un million de tokens : <em>Vingt mille lieues sous les mers</em> y tiendrait plusieurs fois.</p>
+<details class="fond"><summary>Un cran plus profond : la formule la plus célèbre de l’IA</summary>
+<p class="formule">attention(Q, K, V) = softmax(Q·K<sup>T</sup> / √d) · V</p>
+<p>Q, ce sont les questions (<em>queries</em>). K, les étiquettes (<em>keys</em>). V, les messages (<em>values</em>). Chacun est un vecteur, une position dans l’espace, comme sur la carte du palier précédent.</p>
+<p>Q·K<sup>T</sup> compare chaque question à chaque étiquette, par de simples multiplications et additions. La racine √d garde les nombres à une taille raisonnable. Le softmax, déjà croisé à la surface, change ces notes en pourcentages. Enfin, on mélange les messages dans ces proportions. Rien de plus.</p></details>
+</article>
+<section class="moment" data-son="sonar"><p>Un mot seul ne veut presque rien dire.</p><p>Comprendre, c’est relier.</p></section>
+<article>
+<div class="retenir"><h2>À retenir</h2><p>Grâce à l’attention, chaque mot se charge du sens de ceux qui l’entourent, étage après étage.</p></div>
+</article>
+</main>
+<a class="suite z" data-z="5" href="../neurones/"><span class="q"><span>Avec quoi sont faits tous ces calculs ? Il est temps d’ouvrir la machine.</span></span><span class="t">Une machine à boutons</span><span class="p">Descendre à −600 m</span></a>
+<section class="demande z" data-z="4" id="question"><form class="question" data-page="attention"><h2>Une question vous est venue ?</h2><label for="q">Posez-la ici, même si elle vous semble naïve. Ce sont les meilleures. Une remarque ou un désaccord sont aussi les bienvenus.</label><textarea id="q" name="q" maxlength="900" required></textarea><div class="rang"><p class="note">Envoi anonyme, sans réponse personnelle.<br>N’écrivez rien de confidentiel.</p><button class="btn fort" type="submit">Envoyer</button></div><p class="etat" role="status"></p></form></section><footer><p><a href="../">Sous la surface</a>, une plongée dans l’intelligence artificielle. <a href="../carnet/">Carnet de bord : lexique, sources et fabrication</a>.</p><p>Écrit, dessiné et mis en son par une IA, à la demande d’un humain. <a href="/">Retour à klokast.ai</a></p></footer>
+<script src="../assets/mer.js?v=1"></script><script src="../assets/faune.js?v=1"></script><script src="../assets/p4.js?v=1"></script>
+</body>
+</html>

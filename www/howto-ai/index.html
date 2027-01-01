@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sous la surface : l’IA, comment ça marche ?</title>
+<meta name="description" content="L’IA, comment ça marche ? Une plongée en neuf paliers, du plus simple au plus profond, avec de vraies expériences à faire dans votre navigateur.">
+<meta property="og:title" content="Sous la surface : l’IA, comment ça marche ?">
+<meta property="og:description" content="L’IA, comment ça marche ? Une plongée en neuf paliers, du plus simple au plus profond, avec de vraies expériences à faire dans votre navigateur.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.klokast.ai/howto-ai/">
+<meta property="og:image" content="https://www.klokast.ai/howto-ai/assets/apercu.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cfeeea">
+<link rel="canonical" href="https://www.klokast.ai/howto-ai/">
+<link rel="icon" href="assets/icone.svg?v=1" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body data-z="1" data-libre="1" class="accueil">
+<header class="barre" data-z="1"><a class="titre" href="./">Sous la surface</a><span class="prof" aria-hidden="true">0 m</span><a class="lien" href="#p1" data-index><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg><span class="mot">Paliers</span></a><button type="button" data-son-bouton aria-pressed="false" aria-label="Son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="onde" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="muet" d="m16 9.500 5 5m0-5-5 5"/></svg><span class="mot">Son</span></button></header><dialog class="index" aria-label="Les neuf paliers"><div class="haut"><h2>Les neuf paliers</h2><button class="btn" type="button" data-ferme>Fermer</button></div><ol class="paliers"><li><a href="surface/"><span class="m">0 m</span><b>Le mot d’après</b><i>Deviner la suite : tout part de là</i></a></li><li><a href="tokens/"><span class="m">−10 m</span><b>Des mots en miettes</b><i>Comment la langue devient des nombres</i></a></li><li><a href="carte/"><span class="m">−50 m</span><b>La carte du sens</b><i>Des mots que l’on additionne</i></a></li><li><a href="attention/"><span class="m">−200 m</span><b>Le fil de la phrase</b><i>L’attention, l’invention de 2017</i></a></li><li><a href="neurones/"><span class="m">−600 m</span><b>Une machine à boutons</b><i>Un réseau de neurones, ouvert devant vous</i></a></li><li><a href="descente/"><span class="m">−1 500 m</span><b>La descente</b><i>L’entraînement : élevez votre propre IA</i></a></li><li><a href="echelle/"><span class="m">−3 800 m</span><b>Le vertige du nombre</b><i>D’où vient la surprise</i></a></li><li><a href="assistant/"><span class="m">−6 000 m</span><b>L’élève et ses maîtres</b><i>Répondre, raisonner, se tromper</i></a></li><li><a href="abysses/"><span class="m">−10 900 m</span><b>Ce que personne n’a écrit</b><i>Ce que l’on trouve à l’intérieur</i></a></li><li><a href="carnet/"><span class="m"></span><b>Le carnet de bord</b><i>Lexique, sources, fabrication</i></a></li></ol></dialog>
+<canvas class="mer" aria-hidden="true"></canvas>
+<nav class="jauge" aria-label="Profondeur"><a href="#p1"><span>0 m</span></a><a href="#p2"><span>−10 m</span></a><a href="#p3"><span>−50 m</span></a><a href="#p4"><span>−200 m</span></a><a href="#p5"><span>−600 m</span></a><a href="#p6"><span>−1 500 m</span></a><a href="#p7"><span>−3 800 m</span></a><a href="#p8"><span>−6 000 m</span></a><a href="#p9"><span>−10 900 m</span></a></nav>
+<main>
+<div class="ciel">
+<div class="horizon">
+<h1>Sous la surface</h1>
+<p class="lead">Vous écrivez une phrase. Une machine vous répond, avec esprit, parfois avec tact. Comment de simples lignes de code <span class="nb">ont-elles</span> pu produire cela ?</p>
+<div class="rang"><a class="btn fort" href="#depart" data-plonge="1">Plonger, avec le son</a><a class="btn" href="#depart" data-plonge="0">Plonger en silence</a></div>
+</div>
+<canvas class="bateau" data-faune="voilier" aria-hidden="true"></canvas>
+</div>
+
+<section class="depart" id="depart">
+<p class="grand">Le plus étrange, c’est que personne n’a programmé cette intelligence.</p>
+<p>Aucun ingénieur n’a écrit les règles de la conversation, ni celles de la grammaire, ni celles de l’humour. On a écrit un programme assez court, qui n’a qu’une tâche : deviner le mot suivant. Puis on l’a laissé s’exercer sur une bonne part de ce que l’humanité a publié. Ce qui en est sorti a surpris jusqu’à ses auteurs.</p>
+<p>Cette plongée raconte comment. Elle compte neuf paliers. En haut, tout est simple et lumineux. Plus on descend, plus c’est exigeant, et plus c’est étonnant.</p>
+<h2>Par où commencer ?</h2>
+<ul class="portes">
+<li><a href="surface/"><b>Je pars de zéro</b><span>Commencez à la surface. Aucune connaissance requise.</span></a></li>
+<li><a href="attention/"><b>Je sais déjà que l’IA « devine des mots »</b><span>Descendez à −200 m : là où la machine apprend à lire une phrase.</span></a></li>
+<li><a href="descente/"><b>Je veux savoir d’où vient l’intelligence</b><span>Descendez à −1 500 m : l’apprentissage, puis le vertige du nombre.</span></a></li>
+</ul>
+<details class="fond" id="bref"><summary>Je suis pressé : la réponse en une minute</summary>
+<p>Un modèle de langage est une gigantesque table de mixage, avec des centaines de milliards de boutons. Au départ, les boutons sont réglés au hasard, et la machine écrit du charabia.</p>
+<p>On lui montre alors un texte en cachant le mot suivant. Elle propose une réponse, on mesure son erreur, et un calcul tourne chaque bouton d’un cheveu dans le bon sens. On recommence des milliards de fois, sur des millions de livres et de pages.</p>
+<p>Or, pour deviner toujours mieux la suite d’un texte, il ne suffit pas de connaître les mots. Il faut saisir la grammaire, puis les faits, puis les intentions des personnages. Les boutons finissent par représenter un peu de tout cela, sans que personne l’ait demandé. Voilà d’où vient la surprise.</p>
+<p>Reste à comprendre comment c’est possible. C’est tout l’objet de la descente.</p>
+</details>
+</section>
+
+<section class="station" data-z="1" data-d=".05" data-m="0" id="p1"><canvas data-faune="bouteille" aria-hidden="true"></canvas><div><p class="zone">Paliers 1 à 3 : pour commencer</p><p class="prof-g">0 m</p><h2><a href="surface/">Le mot d’après</a></h2><p>Ce que fait vraiment la machine quand elle vous répond. C’est une seule chose, et vous la faites aussi.</p><a class="btn" href="surface/">Ouvrir ce palier</a></div></section>
+<section class="station" data-z="2" data-d=".13" data-m="10" id="p2"><canvas data-faune="banc" data-n="170" data-taille="12" aria-hidden="true"></canvas><div><p class="prof-g">−10 m</p><h2><a href="tokens/">Des mots en miettes</a></h2><p>Un ordinateur ne sait pas lire, il sait compter. Il faut donc d’abord réduire la langue en morceaux.</p><a class="btn" href="tokens/">Ouvrir ce palier</a></div></section>
+<section class="station" data-z="3" data-d=".21" data-m="50" id="p3"><canvas data-faune="meduse" aria-hidden="true"></canvas><div><p class="prof-g">−50 m</p><h2><a href="carte/">La carte du sens</a></h2><p>Où l’on apprend que « vin » moins « France » plus « Allemagne » égale « bière », et pourquoi.</p><a class="btn" href="carte/">Ouvrir ce palier</a></div></section>
+
+<section class="seuil" data-z="4" data-son="abysse"><p>À 200 mètres, la lumière du soleil ne suffit plus. Ici s’arrêtent aussi les explications faciles.</p></section>
+
+<section class="station" data-z="4" data-d=".44" data-m="200" id="p4"><canvas data-faune="raie" aria-hidden="true"></canvas><div><p class="zone">Paliers 4 à 6 : pour comprendre</p><p class="prof-g">−200 m</p><h2><a href="attention/">Le fil de la phrase</a></h2><p>L’avocat <span class="nb">est-il</span> mûr, ou au tribunal ? L’invention de 2017 qui a tout changé tient dans cette question.</p><a class="btn" href="attention/">Ouvrir ce palier</a></div></section>
+<section class="station" data-z="5" data-d=".54" data-m="600" id="p5"><canvas data-faune="poulpe" aria-hidden="true"></canvas><div><p class="prof-g">−600 m</p><h2><a href="neurones/">Une machine à boutons</a></h2><p>Dessinez un chiffre, et regardez 52 650 réglages le reconnaître. Aucun d’eux ne sait ce qu’est un chiffre.</p><a class="btn" href="neurones/">Ouvrir ce palier</a></div></section>
+<section class="station" data-z="6" data-d=".65" data-m="1500" id="p6"><canvas data-faune="relief" aria-hidden="true"></canvas><div><p class="prof-g">−1 500 m</p><h2><a href="descente/">La descente</a></h2><p>Qui a tourné les boutons ? Personne. Entraînez vous-même une petite IA, et <span class="nb">voyez-la</span> apprendre le français.</p><a class="btn" href="descente/">Ouvrir ce palier</a></div></section>
+<section class="station" data-z="7" data-d=".76" data-m="3800" id="p7"><canvas data-faune="cachalot" aria-hidden="true"></canvas><div><p class="zone">Paliers 7 à 9 : pour aller au fond</p><p class="prof-g">−3 800 m</p><h2><a href="echelle/">Le vertige du nombre</a></h2><p>Pourquoi, à force de grandir, une machine à deviner des mots se met à ressembler à autre chose.</p><a class="btn" href="echelle/">Ouvrir ce palier</a></div></section>
+<section class="station" data-z="8" data-d=".87" data-m="6000" id="p8"><canvas data-faune="baudroie" aria-hidden="true"></canvas><div><p class="prof-g">−6 000 m</p><h2><a href="assistant/">L’élève et ses maîtres</a></h2><p>Comment on lui apprend à répondre, à raisonner, et pourquoi elle se trompe avec tant d’assurance.</p><a class="btn" href="assistant/">Ouvrir ce palier</a></div></section>
+<section class="station" data-z="9" data-d=".97" data-m="10900" id="p9"><canvas data-faune="bathyscaphe" aria-hidden="true"></canvas><div><p class="prof-g">−10 900 m</p><h2><a href="abysses/">Ce que personne n’a écrit</a></h2><p>On braque une lampe à l’intérieur de la machine. On y trouve des idées que personne n’y a mises.</p><a class="btn" href="abysses/">Ouvrir ce palier</a></div></section>
+</main>
+<section class="demande z" data-z="1" id="question"><form class="question" data-page="accueil"><h2>Une question vous est venue ?</h2><label for="q">Posez-la ici, même si elle vous semble naïve. Ce sont les meilleures. Une remarque ou un désaccord sont aussi les bienvenus.</label><textarea id="q" name="q" maxlength="900" required></textarea><div class="rang"><p class="note">Envoi anonyme, sans réponse personnelle.<br>N’écrivez rien de confidentiel.</p><button class="btn fort" type="submit">Envoyer</button></div><p class="etat" role="status"></p></form></section><footer><p><a href="./">Sous la surface</a>, une plongée dans l’intelligence artificielle. <a href="carnet/">Carnet de bord : lexique, sources et fabrication</a>.</p><p>Écrit, dessiné et mis en son par une IA, à la demande d’un humain. <a href="/">Retour à klokast.ai</a></p></footer>
+<script src="assets/mer.js?v=1"></script><script src="assets/faune.js?v=1"></script><script src="assets/accueil.js?v=1"></script>
+</body>
+</html>
