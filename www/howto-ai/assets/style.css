@@ -52,6 +52,8 @@ button, input, textarea, select { font: 500 1.0625rem/1.3 var(--outil); color: i
 /* Top bar */
 .barre { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 6px; padding: 10px var(--marge); color: var(--encre); font: 550 1rem/1.2 var(--outil); transition: background .3s, color .3s; }
 .barre.posee { background: var(--fond); box-shadow: 0 1px 0 var(--ligne); }
+/* The bar of the opening page has no ground: the text that goes under it fades. */
+.accueil .barre::before { content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); -webkit-mask: linear-gradient(#000 55%, #0000); mask: linear-gradient(#000 55%, #0000); }
 .barre .titre { font: italic 480 1.35rem/1 var(--texte); text-decoration: none; margin-right: auto; padding: 10px 0; white-space: nowrap; }
 .barre .prof { font-variant-numeric: tabular-nums; min-width: 5.6em; text-align: right; padding-right: 10px; }
 .barre button, .barre .lien { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: 0 14px; border: 0; border-radius: 99px; background: none; cursor: pointer; text-decoration: none; font: inherit; color: inherit; }
@@ -73,6 +75,7 @@ dialog.index h2 { margin: 0; font-size: 2rem; }
 .paliers b { font-weight: 560; font-size: 1.3rem; line-height: 1.2; }
 .paliers i { grid-column: 2; font-style: normal; color: var(--doux); font-size: 1.05rem; line-height: 1.35; }
 .paliers [aria-current] b { color: var(--vif); }
+@media (max-width: 620px) { .paliers a { grid-template-columns: 4.7em 1fr; gap: 2px 12px; } dialog .haut h2 { font-size: 1.5rem; } }
 
 /* Opening scene of a chapter */
 .scene { position: relative; min-height: min(92svh, 900px); display: flex; flex-direction: column; justify-content: flex-end; padding: 110px var(--marge) clamp(36px, 7vh, 80px); overflow: hidden; isolation: isolate; }

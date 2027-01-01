@@ -26,7 +26,7 @@
   const page = (n, t) => { pages.prepend(el('div', { className: 'page' }, el('span', { textContent: n ? `Après ${nb.format(n)} exercices` : 'Avant la première leçon' }), el('p', { textContent: t }))); };
   const lance = async () => {
     go.disabled = true; info.textContent = 'La machine ouvre le livre…';
-    try { const x = await fetch('../assets/data/verne.txt?v=1'); if (!x.ok) throw new Error(`réponse ${x.status}`); const t = await x.text(); w = new Worker('../assets/apprenti.js?v=1'); w.onerror = e => { info.textContent = `L’apprentissage s’est arrêté (${e.message}).`; };
+    try { const x = await fetch('../assets/data/verne.txt?v=1'); if (!x.ok) throw new Error(`réponse ${x.status}`); const t = await x.text(); w = new Worker('../assets/apprenti.js?v=2'); w.onerror = e => { info.textContent = `L’apprentissage s’est arrêté (${e.message}).`; };
       w.onmessage = ({ data: m }) => { courbe.push([m.n, m.e]); if (courbe.length > 400) courbe = courbe.filter((_, i) => i % 2 === 0 || i > 380); d(); if (m.t) { page(m.n, m.t); if (m.n) son.joue('goutte'); } info.textContent = `${nb.format(m.n)} exercices faits. Erreur moyenne : ${m.e.toFixed(2).replace('.', ',')}${m.fin ? '. Votre machine a fini ses classes.' : ''}`; if (m.fin) { marche = false; go.textContent = 'Apprentissage terminé'; go.disabled = true; son.joue('cloche'); } };
       w.postMessage({ texte: t, jalons: JALONS }); w.postMessage({ marche: true }); marche = true; go.disabled = false; go.textContent = 'Mettre en pause';
     } catch (e) { info.textContent = `Le roman n’a pas pu être chargé (${e.message}).`; go.disabled = false; }

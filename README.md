@@ -23,8 +23,8 @@ chapters and the footer are the same text in each page: change them everywhere.
   visitor (chapter 6).
 - `assets/data/`: the novel of Jules Verne, and the tables made from it or from
   the sources of the logbook.
-- Each address of an asset ends with `?v=1`, also in the scripts. Change the
-  number in each page when an asset changes.
+- The address of an asset ends with a version, for example `?v=2`, also in the
+  scripts. When an asset changes, change the number in each file that names it.
 
 A question of a visitor goes to the VM of the site. Read the questions with
 `kk app static-site questions`, and delete the questions that you read with
