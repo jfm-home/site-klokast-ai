@@ -152,7 +152,7 @@ select option { color: #0b2b36; background: #fff; }
 .demande label { display: block; margin-bottom: 1em; color: var(--doux); }
 .demande textarea { min-height: 8.5em; font: 400 1.25rem/1.5 var(--texte); resize: vertical; }
 .demande .rang { margin-top: 14px; justify-content: space-between; }
-.demande .note { margin: 0; }
+.demande .note { margin: 0; flex: 1 1 16rem; }
 .demande .etat { font: 550 1.08rem/1.45 var(--outil); margin: 14px 0 0; }
 footer { background: #020c15; color: #b3d0d3; padding: 46px var(--marge); font: 430 1.02rem/1.6 var(--outil); }
 footer > * { max-width: 1080px; margin: 0 auto .7em; }
